@@ -3,3391 +3,636 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2307090C'/%3E%3Cpath d='M6 34V8L20 22L34 8V34' fill='none' stroke='%23E6C49E' stroke-width='2.4'/%3E%3C/svg%3E" />
-  <title>MIGGY — John Miguel P. Sarmiento | Technical Operations &amp; Automation</title>
-  <meta name="description" content="Part-time remote workflow automation, structured Google Sheets systems, Python scripting, and AWS cloud support — John Miguel P. Sarmiento (Miggy)." />
+  <title>Miggy Sarmiento | Operations Tracking &amp; Follow-Up Automation</title>
+  <meta name="description" content="Part-time operations and automation assistant in the Philippines. Google Sheets trackers, n8n follow-up automations, and clear SOPs." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230A0B0D'/%3E%3Cpath d='M8 32V9l12 12 12-12v23' fill='none' stroke='%23E2BC92' stroke-width='3'/%3E%3C/svg%3E" />
   <style>
-    /* ==========================================================================
-       Design Tokens — Luxury Dark Architectural Transparent Glass UI + Always-On 3D
-       Zero external fonts, scripts, trackers, or CDNs
-       ========================================================================== */
     :root {
-      --bg-obsidian: #07090C;
-      --bg-charcoal: #0E1117;
-
-      --bronze: #C89B6E;
-      --bronze-bright: #E6C49E;
-      --bronze-deep: #8A5E35;
-
-      --text-primary: #F5F2EC;
-      --text-secondary: #B8B2A7;
-      --text-muted: #7D776E;
-      --emerald: #34D399;
-      --amber: #FBBF24;
-      --rose: #FB7185;
-
-      --glass-bg: rgba(255, 255, 255, 0.032);
-      --glass-bg-deep: rgba(12, 15, 20, 0.38);
-      --glass-bg-hover: rgba(255, 255, 255, 0.052);
-      --hairline: rgba(255, 255, 255, 0.09);
-      --hairline-band: rgba(255, 255, 255, 0.068);
-      --hairline-soft: rgba(255, 255, 255, 0.058);
-      --hairline-bronze: rgba(230, 196, 158, 0.34);
-
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-
-      --max-w: 1520px;
-      --gutter: clamp(1.5rem, 4.5vw, 4rem);
-      --band-pad: clamp(5rem, 9vw, 8.5rem);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: var(--bg-obsidian);
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.68;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: var(--bronze-bright);
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    a:hover {
-      color: var(--text-primary);
-    }
-
-    h1, h2, h3, h4 {
-      margin: 0;
-      color: var(--text-primary);
-      line-height: 1.14;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    code {
-      font-family: var(--font-mono);
-      font-size: 0.84em;
-      color: var(--bronze-bright);
-      background: rgba(200, 155, 110, 0.10);
-      border: 1px solid rgba(200, 155, 110, 0.24);
-      padding: 0.08rem 0.38rem;
-      border-radius: 4px;
-    }
-
-    td code {
-      white-space: nowrap;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      background: var(--bronze);
-      color: var(--bg-obsidian);
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
-      z-index: 300;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .skip-link:focus {
-      left: 14px;
-      top: 14px;
-    }
-
-    /* ==========================================================================
-       Top 2px Luminous Bronze Scroll-Progress Bar
-       ========================================================================== */
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 2px;
-      width: 100%;
-      z-index: 120;
-      pointer-events: none;
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .scroll-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--bronze-deep), var(--bronze), var(--bronze-bright));
-      box-shadow: 0 0 12px rgba(230, 196, 158, 0.75);
-      transition: width 0.08s linear;
-    }
-
-    /* ==========================================================================
-       Layer 0, 1, 2: Architectural Atmosphere, 3D Canvas & Volumetric Spotlight
-       ========================================================================== */
-    .arch-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 85% 65% at 80% 10%, rgba(138, 94, 53, 0.14), transparent 62%),
-        linear-gradient(155deg, #07090C 0%, #0E1117 52%, #06070A 100%);
-    }
-
-    /* Subtle angled architectural louvers/slats */
-    .arch-slats {
-      position: absolute;
-      inset: -12%;
-      background-image:
-        repeating-linear-gradient(
-          -14deg,
-          rgba(255, 255, 255, 0.014) 0px,
-          rgba(255, 255, 255, 0.014) 1px,
-          transparent 1px,
-          transparent 58px
-        );
-    }
-
-    /* Delicate hairline architectural grid */
-    .arch-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(230, 196, 158, 0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(230, 196, 158, 0.022) 1px, transparent 1px);
-      background-size: 96px 96px;
-      mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 30%, transparent 92%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 35%, #000 30%, transparent 92%);
-    }
-
-    /* Volumetric sunlit bronze light shafts */
-    .arch-glow-right {
-      position: absolute;
-      top: -14%;
-      right: -8%;
-      width: 60vw;
-      height: 85vh;
-      background: radial-gradient(
-        ellipse at 55% 40%,
-        rgba(200, 155, 110, 0.18) 0%,
-        rgba(138, 94, 53, 0.07) 42%,
-        transparent 74%
-      );
-      filter: blur(48px);
-      animation: softDrift 22s ease-in-out infinite alternate;
-    }
-
-    .arch-glow-left {
-      position: absolute;
-      bottom: -20%;
-      left: -10%;
-      width: 52vw;
-      height: 60vh;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(230, 196, 158, 0.075) 0%,
-        transparent 70%
-      );
-      filter: blur(56px);
-    }
-
-    /* Ultra-subtle inline SVG noise grain overlay for authentic frosted glass depth */
-    .arch-grain {
-      position: absolute;
-      inset: 0;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    @keyframes softDrift {
-      0%   { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-2.5%, 2.5%, 0) scale(1.05); }
-    }
-
-    #bg3d {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .cursor-glow {
-      position: fixed;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: radial-gradient(
-        600px circle at var(--mx, 50%) var(--my, 35%),
-        rgba(230, 196, 158, 0.072),
-        rgba(200, 155, 110, 0.022) 38%,
-        transparent 72%
-      );
-    }
-
-    /* ==========================================================================
-       Minimal Transparent Sticky Navbar (No 3D Toggle, No Clutter)
-       ========================================================================== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      height: 72px;
-      background: rgba(7, 9, 12, 0.64);
-      backdrop-filter: blur(22px) saturate(135%);
-      -webkit-backdrop-filter: blur(22px) saturate(135%);
-      border-bottom: 1px solid var(--hairline);
-      display: flex;
-      align-items: center;
-    }
-
-    .topbar-inner {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 var(--gutter);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.85rem;
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .brand-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      color: var(--text-primary);
-      text-transform: uppercase;
-    }
-
-    .brand-sub {
-      font-size: 0.58rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 1.85rem;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 1.9rem;
-    }
-
-    .nav-links a {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 0.25rem 0;
-      position: relative;
-      white-space: nowrap;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--text-primary);
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -3px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--bronze), var(--bronze-bright));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.24s ease;
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-      transform: scaleX(1);
-    }
-
-    .btn-outline {
-      appearance: none;
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      color: var(--text-primary);
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--hairline);
-      border-top-color: var(--hairline-bronze);
-      border-radius: var(--radius-sm);
-      padding: 0.5rem 0.95rem;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .btn-outline:hover,
-    .btn-outline:focus-visible {
-      border-color: var(--bronze-bright);
-      background: rgba(200, 155, 110, 0.14);
-      color: var(--bronze-bright);
-      box-shadow: 0 8px 20px -8px rgba(200, 155, 110, 0.35);
-      outline: none;
-    }
-
-    .mobile-toggle {
-      display: none;
-      appearance: none;
-      width: 40px;
-      height: 38px;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      background: var(--glass-bg);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-    }
-
-    .mobile-toggle span {
-      width: 18px;
-      height: 1.5px;
-      background: var(--text-primary);
-      display: block;
-    }
-
-    .mobile-drawer {
-      display: none;
-      position: fixed;
-      top: 72px;
-      left: 0;
-      right: 0;
-      z-index: 88;
-      background: rgba(7, 9, 12, 0.96);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid var(--hairline);
-      padding: 1rem var(--gutter) 1.5rem;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .mobile-drawer.open {
-      display: flex;
-    }
-
-    .mobile-drawer a {
-      font-size: 1rem;
-      color: var(--text-primary);
-      padding: 0.45rem 0;
-      border-bottom: 1px solid var(--hairline-soft);
-    }
-
-    /* ==========================================================================
-       Right-Edge Minimalist Vertical Section Rail (Wide Desktops >= 1360px)
-       ========================================================================== */
-    .section-rail {
-      position: fixed;
-      right: 22px;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 70;
-      display: none;
-      flex-direction: column;
-      gap: 0.95rem;
-      padding: 0.85rem 0.55rem;
-      background: rgba(7, 9, 12, 0.46);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--hairline-soft);
-      border-radius: 999px;
-    }
-
-    @media (min-width: 1360px) {
-      .section-rail {
-        display: flex;
-      }
-    }
-
-    .rail-link {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.45rem;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      transition: color 0.2s ease;
-    }
-
-    .rail-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
-      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .rail-link:hover,
-    .rail-link.active {
-      color: var(--bronze-bright);
-    }
-
-    .rail-link.active .rail-dot {
-      background: var(--bronze-bright);
-      transform: scale(1.38);
-      box-shadow: 0 0 10px rgba(230, 196, 158, 0.85);
-    }
-
-    /* ==========================================================================
-       Full-Width Architectural Bands & Oversized Section Index Watermarks
-       ========================================================================== */
-    main {
-      position: relative;
-      z-index: 10;
-    }
-
-    .band {
-      position: relative;
-      width: 100%;
-      padding-block: var(--band-pad);
-      border-bottom: 1px solid var(--hairline-band);
-      overflow: hidden;
-    }
-
-    .band-hero {
-      padding-block: clamp(2.5rem, 5vh, 4.25rem) clamp(2.5rem, 4vh, 3.5rem);
-      min-height: calc(100vh - 72px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .band-footer {
-      border-bottom: none;
-      padding-block: clamp(4rem, 7vw, 6.5rem) 2.5rem;
-    }
-
-    .band-watermark {
-      position: absolute;
-      top: clamp(1rem, 3vw, 2.5rem);
-      right: clamp(1rem, 4vw, 4rem);
-      font-family: var(--font-mono);
-      font-size: clamp(6rem, 15vw, 13rem);
-      font-weight: 800;
-      line-height: 0.85;
-      letter-spacing: -0.04em;
-      color: rgba(230, 196, 158, 0.028);
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
-    }
-
-    .band-inner {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding-inline: var(--gutter);
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--bronze-bright);
-      margin-bottom: 0.85rem;
-    }
-
-    .section-head {
-      margin-bottom: clamp(2rem, 3.8vw, 3.25rem);
-      max-width: 780px;
-    }
-
-    .section-title {
-      font-size: clamp(1.75rem, 3vw, 2.55rem);
-      font-weight: 750;
-      letter-spacing: 0.01em;
-      color: var(--text-primary);
-    }
-
-    .section-sub {
-      margin-top: 0.75rem;
-      color: var(--text-secondary);
-      font-size: 1.02rem;
-      line-height: 1.7;
-    }
-
-    /* ==========================================================================
-       True Transparent Liquid-Glass Panels + Damped 3D Tilt & Bronze Glare
-       ========================================================================== */
-    .glass {
-      position: relative;
-      background: linear-gradient(155deg, var(--glass-bg) 0%, var(--glass-bg-deep) 100%);
-      backdrop-filter: blur(22px) saturate(135%);
-      -webkit-backdrop-filter: blur(22px) saturate(135%);
-      border: 1px solid var(--hairline);
-      border-top-color: var(--hairline-bronze);
-      border-radius: var(--radius-lg);
-      box-shadow:
-        0 24px 54px -22px rgba(0, 0, 0, 0.76),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
-    }
-
-    .tilt-card {
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .tilt-card:hover {
-      background: linear-gradient(155deg, var(--glass-bg-hover) 0%, rgba(14, 17, 23, 0.48) 100%);
-      border-color: rgba(230, 196, 158, 0.44);
-      box-shadow:
-        0 30px 64px -22px rgba(0, 0, 0, 0.85),
-        0 0 36px -14px rgba(200, 155, 110, 0.26),
-        inset 0 1px 0 rgba(230, 196, 158, 0.28);
-    }
-
-    .tilt-card .glare {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-      background: radial-gradient(
-        400px circle at var(--gx, 50%) var(--gy, 50%),
-        rgba(230, 196, 158, 0.16),
-        rgba(255, 255, 255, 0.04) 38%,
-        transparent 72%
-      );
-      z-index: 1;
-    }
-
-    .tilt-card:hover .glare {
-      opacity: 1;
-    }
-
-    .pop-z {
-      transform: translateZ(16px);
-    }
-
-    .pop-z-lg {
-      transform: translateZ(28px);
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ==========================================================================
-       BAND 01 — Full-Viewport Architectural Hero
-       ========================================================================== */
-    .hero-stack {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(2.5rem, 5vh, 4rem);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(2.5rem, 5vw, 5.5rem);
-      align-items: center;
-    }
-
-    .hero-headline {
-      font-size: clamp(2.45rem, 4.7vw, 4.2rem);
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      line-height: 1.05;
-      color: var(--text-primary);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-headline .accent {
-      background: linear-gradient(125deg, #F5E2C8 0%, var(--bronze-bright) 42%, var(--bronze) 78%, var(--bronze-deep) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 28px rgba(200, 155, 110, 0.25));
-    }
-
-    .hero-intro {
-      font-size: clamp(1rem, 1.25vw, 1.12rem);
-      line-height: 1.72;
-      color: var(--text-secondary);
-      max-width: 58ch;
-      margin-bottom: 2.25rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .btn-bracket {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.042);
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-top-color: rgba(230, 196, 158, 0.58);
-      border-radius: var(--radius-sm);
-      padding: 0.94rem 1.65rem;
-      cursor: pointer;
-      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .btn-bracket:hover,
-    .btn-bracket:focus-visible {
-      border-color: var(--bronze-bright);
-      background: rgba(200, 155, 110, 0.18);
-      color: #FFFFFF;
-      transform: translateY(-1px);
-      box-shadow: 0 14px 30px -10px rgba(200, 155, 110, 0.45);
-      outline: none;
-    }
-
-    .hero-link {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .hero-link:hover {
-      color: var(--bronze-bright);
-    }
-
-    /* 3D Architectural Glass Portrait HUD Stage with Bronze Corner Reticles */
-    .hero-right {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      min-height: 490px;
-      perspective: 1100px;
-    }
-
-    .portrait-hud {
-      position: relative;
-      width: 100%;
-      max-width: 500px;
-      min-height: 490px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      border-radius: var(--radius-lg);
-      transform-style: preserve-3d;
-    }
-
-    .portrait-glass-stage {
-      position: absolute;
-      inset: 12px 18px 8px 12px;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.048) 0%, rgba(12, 15, 20, 0.48) 100%);
-      backdrop-filter: blur(22px) saturate(135%);
-      -webkit-backdrop-filter: blur(22px) saturate(135%);
-      border: 1px solid var(--hairline);
-      border-top-color: rgba(230, 196, 158, 0.46);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow:
-        0 30px 64px -22px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(255, 255, 255, 0.09);
-    }
-
-    .portrait-glass-stage::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(230, 196, 158, 0.042) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(230, 196, 158, 0.042) 1px, transparent 1px);
-      background-size: 36px 36px;
-      mask-image: radial-gradient(circle at 52% 45%, #000 45%, transparent 88%);
-      -webkit-mask-image: radial-gradient(circle at 52% 45%, #000 45%, transparent 88%);
-      pointer-events: none;
-    }
-
-    .portrait-glass-stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 52% 40%, rgba(200, 155, 110, 0.25), transparent 64%);
-      pointer-events: none;
-    }
-
-    /* Delicate bronze architectural corner reticles */
-    .reticle {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: rgba(230, 196, 158, 0.55);
-      border-style: solid;
-      border-width: 0;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    .reticle-tl { top: 24px; left: 24px; border-top-width: 1.5px; border-left-width: 1.5px; }
-    .reticle-tr { top: 24px; right: 30px; border-top-width: 1.5px; border-right-width: 1.5px; }
-    .reticle-bl { bottom: 20px; left: 24px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
-
-    .portrait-wrap {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      max-width: 410px;
-      height: 475px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      pointer-events: none;
-      transform: translateZ(18px);
-    }
-
-    #portraitCanvas {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: bottom center;
-      display: none;
-      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.68));
-    }
-
-    .portrait-fallback {
-      width: 325px;
-      height: 415px;
-      margin-bottom: 18px;
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
-      border: 1px solid rgba(230, 196, 158, 0.28);
-      background: rgba(14, 17, 23, 0.68);
-      -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 45%, #000 66%, transparent 100%);
-      mask-image: radial-gradient(ellipse 84% 88% at 50% 45%, #000 66%, transparent 100%);
-    }
-
-    .portrait-fallback img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 16%;
-      display: block;
-    }
-
-    .portrait-fallback::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 50% 42%, transparent 45%, rgba(7, 9, 12, 0.66) 100%),
-        linear-gradient(to top, rgba(7, 9, 12, 0.72) 0%, transparent 28%);
-      pointer-events: none;
-    }
-
-    .portrait-monogram {
-      display: none;
-      width: 100%;
-      height: 100%;
-      align-items: center;
-      justify-content: center;
-      color: var(--bronze-bright);
-      font-family: var(--font-mono);
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-    }
-
-    .id-card {
-      position: absolute;
-      right: -6px;
-      bottom: 32px;
-      z-index: 6;
-      width: 240px;
-      padding: 1rem 1.15rem;
-      background: rgba(10, 13, 18, 0.74);
-      backdrop-filter: blur(22px) saturate(135%);
-      -webkit-backdrop-filter: blur(22px) saturate(135%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-top-color: rgba(230, 196, 158, 0.5);
-      border-radius: var(--radius-md);
-      box-shadow:
-        0 22px 44px -14px rgba(0, 0, 0, 0.82),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .id-nick {
-      font-size: 0.94rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      color: var(--text-primary);
-      text-transform: uppercase;
-    }
-
-    .id-name {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--hairline-soft);
-    }
-
-    .id-status {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-top: 0.65rem;
-      font-size: 0.78rem;
-      color: var(--text-primary);
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-      flex-shrink: 0;
-      animation: livePulse 2.2s ease-in-out infinite;
-    }
-
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.45; transform: scale(0.82); }
+      --bg: #0a0b0d;
+      --bg-alt: #0f1013;
+      --surface: #15171b;
+      --surface-2: #1c1e23;
+      --line: #2a2c31;
+      --line-bronze: #5c4632;
+      --bronze: #d2a679;
+      --bronze-light: #ebcba8;
+      --text: #f3efe8;
+      --text-2: #c2bcb2;
+      --text-3: #9a948b;
+      --green: #6fd3a6;
+      --amber: #f0c36a;
+      --rose: #f59aa8;
+      --radius: 14px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; color-scheme: dark; }
+    body { margin: 0; background: var(--bg); color: var(--text-2); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { color: var(--text); margin: 0; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+    h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); line-height: 1.06; letter-spacing: -0.035em; font-weight: 700; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 650; }
+    h3 { font-size: 1.15rem; font-weight: 650; letter-spacing: -0.01em; }
+    p { margin: 0; }
+    a { color: var(--bronze-light); }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; }
+    :focus-visible { outline: 2px solid var(--bronze-light); outline-offset: 3px; border-radius: 6px; }
+    [hidden] { display: none !important; }
+
+    .wrap { width: min(1140px, 100% - 3rem); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: -4rem; background: var(--bronze); color: #111; padding: .5rem 1rem; z-index: 20; }
+    .skip:focus { top: 1rem; }
+
+    /* Header */
+    .topbar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
+    .brand { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .12em; }
+    .nav { display: flex; gap: 1.5rem; margin-left: auto; }
+    .nav a { color: var(--text-2); text-decoration: none; font-size: .93rem; }
+    .nav a:hover { color: var(--bronze-light); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .65rem 1.3rem; border-radius: 10px; border: 1px solid var(--line-bronze); background: transparent; color: var(--bronze-light); font-weight: 600; font-size: .97rem; text-decoration: none; cursor: pointer; text-align: center; transition: background-color .15s, border-color .15s; }
+    .btn:hover { background: #221b14; border-color: var(--bronze); }
+    .btn-primary { background: var(--bronze); border-color: var(--bronze); color: #17110b; }
+    .btn-primary:hover { background: var(--bronze-light); border-color: var(--bronze-light); }
+    .btn-sm { min-height: 38px; padding: .35rem 1rem; font-size: .9rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    .eyebrow { display: block; margin-bottom: 1rem; color: var(--bronze); font: 600 .78rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+
+    /* Hero */
+    .hero { background: radial-gradient(ellipse 45% 50% at 75% 50%, #241b14 0%, var(--bg) 100%); padding: clamp(3rem, 7vw, 5.5rem) 0; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr minmax(280px, 390px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+    .hero h1 span { color: var(--bronze); }
+    .lede { margin: 1.4rem 0 2rem; font-size: 1.15rem; max-width: 36rem; }
+    .portrait { margin: 0; border: 1px solid var(--line-bronze); border-radius: 18px; overflow: hidden; background: radial-gradient(circle at 50% 35%, #3a2c20 0%, #17140f 72%); }
+    .portrait img { width: 100%; height: auto; aspect-ratio: 1; padding-top: 1rem; }
+    .portrait figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem; padding: .9rem 1.15rem; background: var(--surface); border-top: 1px solid var(--line); font-size: .92rem; }
+    .portrait strong { color: var(--text); }
+    .status { display: inline-flex; align-items: center; gap: .45rem; color: var(--text-2); }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+    /* Sections */
+    .section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--line); }
+    .section.alt { background: var(--bg-alt); }
+    .head { margin-bottom: 2.25rem; max-width: 44rem; }
+
+    .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+    .services li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.6rem; }
+    .services .num { display: block; color: var(--bronze); font: 600 .8rem var(--mono); margin-bottom: .8rem; }
+    .services p { margin-top: .55rem; }
+
+    /* Samples */
+    .samples { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .media { margin: 0; min-width: 0; }
+    .media video, .media img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #171717; }
+    .media video { aspect-ratio: 16 / 9; background: #000; }
+    .media a { display: block; border-radius: var(--radius); cursor: zoom-in; }
+    .media a:hover img { border-color: var(--bronze); }
+    .media figcaption { margin-top: .7rem; font-size: .93rem; color: var(--text-3); }
+    .media figcaption strong { color: var(--text); font-weight: 600; }
+    .media-wide { grid-column: 1 / -1; }
+    .zoom { width: min(1600px, 96vw); max-width: 96vw; max-height: 94vh; padding: 0; border: 1px solid var(--line-bronze); border-radius: var(--radius); background: #111; color: var(--text); overflow: hidden; }
+    .zoom::backdrop { background: rgba(0, 0, 0, .85); }
+    .zoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem .8rem .6rem 1.1rem; border-bottom: 1px solid var(--line); font-size: .93rem; }
+    .zoom-body { overflow: auto; max-height: calc(94vh - 64px); }
+    .zoom-body img { margin-inline: auto; width: 100%; height: auto; max-height: calc(94vh - 64px); object-fit: contain; }
+
+    /* Case studies */
+    .case + .case { margin-top: clamp(3.5rem, 7vw, 5rem); padding-top: clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+    .case-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+    .case-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-bottom: 1rem; }
+    .case-meta .eyebrow { margin: 0; }
+    .tag { font-size: .8rem; color: var(--text-2); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .7rem; }
+    .story { margin: 1.5rem 0; display: grid; gap: 1.1rem; }
+    .story dt { color: var(--bronze-light); font-weight: 650; font-size: .95rem; }
+    .story dd { margin: .15rem 0 0; }
+    .tech { color: var(--text-3); font-size: .88rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+    .stack { display: grid; gap: 1.5rem; min-width: 0; }
+
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; min-width: 0; }
+    .panel-label { color: var(--text-3); font: 600 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .9rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+    .pill { min-height: 38px; padding: .35rem .9rem; border-radius: 999px; border: 1px solid #3a3c42; background: transparent; color: var(--text-2); font-size: .9rem; cursor: pointer; }
+    .pill:hover { border-color: var(--bronze); color: var(--text); }
+    .pill[aria-pressed="true"] { background: #2e241a; border-color: var(--bronze); color: var(--bronze-light); }
+
+    .steps { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; counter-reset: s; }
+    .steps li { counter-increment: s; border: 1px solid var(--line); border-radius: 10px; padding: .65rem .7rem; font-size: .86rem; line-height: 1.35; color: var(--text); background: var(--surface-2); transition: border-color .15s, opacity .15s; }
+    .steps li::before { content: "0" counter(s); display: block; font: .72rem var(--mono); color: var(--bronze); margin-bottom: .3rem; }
+    .steps li[data-state="ok"] { border-color: #3d7a60; }
+    .steps li[data-state="warn"] { border-color: var(--amber); background: #2a2214; }
+    .steps li[data-state="stop"] { border-color: var(--rose); background: #2b181c; }
+    .steps li[data-state="off"] { opacity: .4; }
+    .outcome { min-height: 4.6rem; padding: .8rem 1rem; border-left: 3px solid var(--green); background: var(--bg-alt); border-radius: 0 8px 8px 0; color: var(--text); font-size: .95rem; }
+    .outcome[data-state="warn"] { border-color: var(--amber); }
+    .outcome[data-state="stop"] { border-color: var(--rose); }
+
+    .compare { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; min-height: 11rem; align-content: start; }
+    .compare li { position: relative; padding-left: 1.8rem; color: var(--text); }
+    .compare li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+    .compare[data-mode="before"] li::before { content: "✕"; color: var(--rose); }
+
+    /* Tracker */
+    .case-wide .case-grid { margin-bottom: 2rem; }
+    .case-wide .story { margin: 0; }
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-bottom: 1.25rem; }
+    .kpi { text-align: left; background: var(--bg-alt); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; color: var(--text-2); cursor: pointer; font-size: .9rem; }
+    .kpi b { display: block; color: var(--text); font-size: 1.6rem; line-height: 1.2; }
+    .kpi:hover { border-color: var(--bronze); }
+    .kpi[aria-pressed="true"] { background: #2e241a; border-color: var(--bronze); color: var(--bronze-light); }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .94rem; }
+    th:first-child { width: 26%; } th:nth-child(2) { width: 13%; } th:nth-child(4) { width: 16%; } th:last-child { width: 26%; }
+    th { text-align: left; color: var(--text-3); font-weight: 600; font-size: .82rem; padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+    td { padding: .85rem .75rem; border-bottom: 1px solid var(--line); }
+    tbody tr:last-child td { border-bottom: 0; }
+    td:first-child { color: var(--text); }
+    td:first-child small { display: block; color: var(--text-3); font-size: .84rem; }
+    .money { font-variant-numeric: tabular-nums; color: var(--text); }
+    .badge { display: inline-block; white-space: nowrap; font-size: .8rem; font-weight: 600; padding: .1rem .65rem; border-radius: 999px; }
+    .b-due { color: var(--amber); background: #2e2513; }
+    .b-booked { color: var(--green); background: #14291f; }
+    .b-wait { color: #c9d1dc; background: #262a31; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; }
+    .skills h3 { margin-bottom: .9rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+    .chips li { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: .3rem .8rem; font-size: .93rem; color: var(--text); }
+    .chips.main li { border-color: var(--line-bronze); color: var(--bronze-light); background: #1d1712; }
+    .chips.minor li { color: var(--text-2); background: transparent; }
+
+    /* Availability */
+    .avail { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; }
+    .clock-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: 1.1rem; }
+    .clock { color: var(--text); font: 600 1.35rem var(--mono); font-variant-numeric: tabular-nums; }
+    #tzText { min-height: 3.3rem; margin-bottom: 1rem; }
+    #tzText strong { color: var(--bronze-light); }
+    .bar { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; }
+    .bar i { height: 26px; border-radius: 3px; background: #26282d; }
+    .bar i.on { background: var(--bronze); }
+    .bar i.now { outline: 2px solid var(--green); outline-offset: 1px; }
+    .ticks { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: .45rem; color: var(--text-3); font-size: .78rem; }
+    .legend { margin-top: .8rem; font-size: .84rem; color: var(--text-3); }
+    .legend span { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .35rem; background: var(--bronze); }
+    .legend .l-now { background: transparent; outline: 2px solid var(--green); outline-offset: -2px; margin-left: .8rem; }
+    .facts { margin: 0; }
+    .facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+    .facts div:first-child { padding-top: 0; }
+    .facts div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .facts dt { color: var(--text-3); }
+    .facts dd { margin: 0; color: var(--text); }
+
+    /* Contact */
+    .contact { text-align: center; background: radial-gradient(ellipse 50% 80% at 50% 100%, #221a13 0%, var(--bg) 100%); }
+    .contact p { margin: 1rem auto 1.75rem; max-width: 34rem; font-size: 1.08rem; }
+    .contact .actions { justify-content: center; }
+    .linkbtn { margin-top: 1.25rem; background: none; border: 0; color: var(--text-2); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; font-size: .92rem; padding: .4rem; }
+    .linkbtn:hover { color: var(--bronze-light); }
+    footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--text-3); font-size: .88rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+
+    .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem); background: var(--text); color: #111; padding: .7rem 1.1rem; border-radius: 10px; font-size: .93rem; font-weight: 500; z-index: 30; }
+    .toast:empty { display: none; }
+
+    @media (max-width: 900px) {
+      .nav { display: none; }
+      .topbar .btn { margin-left: auto; }
+      .hero .wrap, .case-grid, .avail, .samples { grid-template-columns: 1fr; }
+      .portrait { max-width: 380px; }
+      .case-wide .case-grid { gap: 1.5rem; }
     }
-
-    .id-time {
-      margin-top: 0.35rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--bronze-bright);
-    }
-
-    /* Panoramic 3-Step Glass Jump Bar */
-    .step-bar {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      overflow: hidden;
-    }
-
-    .step-link {
-      padding: 1.25rem 1.75rem;
-      border-right: 1px solid var(--hairline-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      transition: background 0.22s ease;
-    }
-
-    .step-link:last-child {
-      border-right: none;
-    }
-
-    .step-link:hover,
-    .step-link:focus-visible {
-      background: rgba(200, 155, 110, 0.11);
-      outline: none;
-    }
-
-    .step-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .step-num {
-      font-family: var(--font-mono);
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: 0.08em;
-    }
-
-    .step-num span {
-      color: var(--bronze-bright);
-    }
-
-    .step-label {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-
-    .step-arrow {
-      font-size: 1rem;
-      color: var(--bronze-bright);
-      opacity: 0.78;
-    }
-
-    /* ==========================================================================
-       BAND 02 — What I Can Take Off Your Plate
-       ========================================================================== */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(1.25rem, 2.2vw, 2rem);
-    }
-
-    .service-card {
-      padding: clamp(1.85rem, 2.6vw, 2.5rem);
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .service-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-sm);
-      background: rgba(200, 155, 110, 0.12);
-      border: 1px solid rgba(230, 196, 158, 0.32);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--bronze-bright);
-    }
-
-    .service-card h3 {
-      font-size: 1.2rem;
-      font-weight: 700;
-    }
-
-    .service-card p {
-      font-size: 0.96rem;
-      color: var(--text-secondary);
-    }
-
-    /* ==========================================================================
-       BANDS 03, 04, 05 — Dedicated Full-Width Case Study Bands
-       ========================================================================== */
-    .cs-split-left {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: clamp(2.25rem, 4.5vw, 4.5rem);
-      align-items: start;
-    }
-
-    .cs-split-right {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(2.25rem, 4.5vw, 4.5rem);
-      align-items: start;
-    }
-
-    .cs-narrative {
-      display: flex;
-      flex-direction: column;
-      gap: 1.35rem;
-    }
-
-    .cs-badge {
-      display: inline-block;
-      align-self: flex-start;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--bronze-bright);
-      background: rgba(200, 155, 110, 0.10);
-      border: 1px solid rgba(230, 196, 158, 0.30);
-      padding: 0.28rem 0.75rem;
-      border-radius: 999px;
-    }
-
-    .cs-title {
-      font-size: clamp(1.65rem, 2.6vw, 2.25rem);
-      font-weight: 750;
-      line-height: 1.18;
-    }
-
-    .case-summary {
-      font-size: 0.96rem;
-      color: var(--text-secondary);
-      line-height: 1.72;
-    }
-
-    .tag-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      padding-top: 0.7rem;
-      border-top: 1px solid var(--hairline-soft);
-    }
-
-    .chip {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.036);
-      border: 1px solid var(--hairline-soft);
-      padding: 0.28rem 0.7rem;
-      border-radius: 6px;
-    }
-
-    .demo-panel {
-      padding: clamp(1.6rem, 2.6vw, 2.35rem);
-      display: flex;
-      flex-direction: column;
-      gap: 1.35rem;
-    }
-
-    .demo-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    .demo-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--bronze-bright);
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .pill-btn {
-      appearance: none;
-      font-family: var(--font-sans);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: var(--glass-bg);
-      border: 1px solid var(--hairline);
-      border-radius: 999px;
-      padding: 0.42rem 0.94rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .pill-btn:hover {
-      border-color: var(--bronze-bright);
-      color: var(--text-primary);
-    }
-
-    .pill-btn.active {
-      background: rgba(200, 155, 110, 0.22);
-      border-color: var(--bronze-bright);
-      color: var(--text-primary);
-      box-shadow: 0 0 18px -6px rgba(230, 196, 158, 0.5);
-    }
-
-    /* SVG Flow Diagrams */
-    .svg-box {
-      background: rgba(7, 9, 12, 0.52);
-      border: 1px solid var(--hairline-soft);
-      border-radius: var(--radius-md);
-      padding: 1.15rem;
-      overflow-x: auto;
-    }
-
-    .svg-box svg {
-      display: block;
-      width: 100%;
-      min-width: 560px;
-      height: auto;
-    }
-
-    .pulse-line {
-      stroke-dasharray: 6 10;
-      animation: flowDash 1.5s linear infinite;
-    }
-
-    @keyframes flowDash {
-      to { stroke-dashoffset: -32; }
-    }
-
-    .flow-node {
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .flow-node.node-dim {
-      opacity: 0.30;
-    }
-
-    .flow-node.node-active rect {
-      stroke: #E6C49E !important;
-      stroke-width: 2 !important;
-    }
-
-    .flow-node.node-active {
-      transform: translateY(-2px);
-    }
-
-    .flow-node.node-warn rect {
-      stroke: #FBBF24 !important;
-      stroke-width: 2 !important;
-    }
-
-    .flow-node.node-halt rect {
-      stroke: #FB7185 !important;
-      stroke-width: 2 !important;
-    }
-
-    .outcome-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--hairline-soft);
-      border-left: 3px solid var(--bronze-bright);
-      border-radius: var(--radius-sm);
-      padding: 0.9rem 1.15rem;
-      font-size: 0.92rem;
-      color: var(--text-primary);
-    }
-
-    .json-toggle-btn {
-      appearance: none;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--bronze-bright);
-      background: transparent;
-      border: 1px solid rgba(200, 155, 110, 0.34);
-      border-radius: var(--radius-sm);
-      padding: 0.34rem 0.74rem;
-      cursor: pointer;
-    }
-
-    .json-toggle-btn:hover {
-      background: rgba(200, 155, 110, 0.14);
-    }
-
-    .json-drawer {
-      display: none;
-      background: rgba(7, 9, 12, 0.78);
-      border: 1px solid var(--hairline-soft);
-      border-radius: var(--radius-sm);
-      padding: 0.95rem 1.15rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--text-primary);
-      overflow-x: auto;
-    }
-
-    .json-drawer.open {
-      display: block;
-    }
-
-    .json-drawer pre {
-      margin: 0;
-      white-space: pre-wrap;
-    }
-
-    /* Band 04 Before / After Comparison */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.1rem;
-    }
-
-    .compare-card {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--hairline-soft);
-      border-radius: var(--radius-sm);
-      padding: 1.25rem;
-      transition: border-color 0.25s ease, opacity 0.25s ease, background 0.25s ease;
-    }
-
-    .compare-card.focused {
-      background: rgba(200, 155, 110, 0.085);
-      border-color: var(--hairline-bronze);
-    }
-
-    .compare-card.dimmed {
-      opacity: 0.45;
-    }
-
-    .compare-title {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--bronze-bright);
-      margin-bottom: 0.7rem;
-    }
-
-    .compare-list {
-      margin: 0;
-      padding-left: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .compare-list strong {
-      color: var(--text-primary);
-    }
-
-    /* Band 05 Panoramic KPI Tracker */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-    }
-
-    .kpi-card {
-      background: rgba(255, 255, 255, 0.028);
-      border: 1px solid var(--hairline-soft);
-      border-radius: var(--radius-md);
-      padding: 1.15rem 1.35rem;
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .kpi-card.active {
-      border-color: var(--hairline-bronze);
-      background: rgba(200, 155, 110, 0.11);
-      box-shadow: 0 0 24px -10px rgba(230, 196, 158, 0.45);
-    }
-
-    .kpi-num {
-      font-family: var(--font-mono);
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.1;
-    }
-
-    .kpi-lbl {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--hairline-soft);
-      border-radius: var(--radius-md);
-      background: rgba(7, 9, 12, 0.44);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 0.95rem 1.15rem;
-      border-bottom: 1px solid var(--hairline-soft);
-    }
-
-    th {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.025);
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .status-pill {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.22rem 0.68rem;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-
-    .pill-due {
-      color: var(--bronze-bright);
-      background: rgba(200, 155, 110, 0.14);
-      border-color: rgba(200, 155, 110, 0.36);
-    }
-
-    .pill-approved {
-      color: #A7F3D0;
-      background: rgba(52, 211, 153, 0.12);
-      border-color: rgba(52, 211, 153, 0.34);
-    }
-
-    .pill-pending {
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.05);
-      border-color: var(--hairline);
-    }
-
-    /* ==========================================================================
-       BAND 06 — Skills & Stack (Spacious 2x2 Glass Grid)
-       ========================================================================== */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(1.25rem, 2.2vw, 2rem);
-    }
-
-    .skill-card {
-      padding: clamp(1.7rem, 2.5vw, 2.3rem);
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .skill-cat {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--bronze-bright);
-    }
-
-    .skill-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.52rem;
-    }
-
-    .skill-chips .chip {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.042);
-      border-color: var(--hairline);
-      padding: 0.36rem 0.78rem;
-      font-size: 0.8rem;
-    }
-
-    /* ==========================================================================
-       BAND 07 — Availability, Timezone Overlap, Setup & Footer CTA
-       ========================================================================== */
-    .avail-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: clamp(1.5rem, 2.5vw, 2.25rem);
-      align-items: stretch;
-      margin-bottom: clamp(2rem, 3.5vw, 3rem);
-    }
-
-    .tz-card,
-    .setup-card {
-      padding: clamp(1.8rem, 2.6vw, 2.45rem);
-      display: flex;
-      flex-direction: column;
-      gap: 1.3rem;
-    }
-
-    .tz-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
-
-    .tz-clock-val {
-      font-family: var(--font-mono);
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: 0.04em;
-      margin-top: 0.2rem;
-    }
-
-    .window-badge {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.32rem 0.78rem;
-      border-radius: 999px;
-      border: 1px solid rgba(200, 155, 110, 0.34);
-      background: rgba(200, 155, 110, 0.10);
-      color: var(--bronze-bright);
-    }
-
-    .window-badge.online {
-      border-color: rgba(52, 211, 153, 0.42);
-      background: rgba(52, 211, 153, 0.12);
-      color: #A7F3D0;
-    }
-
-    .tz-sentence {
-      font-size: 0.98rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .tz-sentence strong {
-      color: var(--bronze-bright);
-    }
-
-    .overlap-bar {
-      display: grid;
-      grid-template-columns: repeat(24, minmax(0, 1fr));
-      gap: 4px;
-      height: 26px;
-    }
-
-    .hour-slot {
-      border-radius: 3px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      position: relative;
-    }
-
-    .hour-slot.is-overlap {
-      background: linear-gradient(180deg, var(--bronze-bright), var(--bronze-deep));
-      border-color: rgba(230, 196, 158, 0.65);
-    }
-
-    .hour-slot.is-now::after {
-      content: "";
-      position: absolute;
-      top: -4px;
-      bottom: -4px;
-      left: 50%;
-      width: 2px;
-      background: var(--emerald);
-    }
-
-    .overlap-ticks {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-top: 0.45rem;
-    }
-
-    dl.setup-list {
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1.05rem;
-    }
-
-    .setup-row {
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--hairline-soft);
-    }
-
-    .setup-row:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .setup-row dt {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--bronze-bright);
-      margin-bottom: 0.25rem;
-    }
-
-    .setup-row dd {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--text-primary);
-    }
-
-    /* Panoramic Glass CTA Strip */
-    .cta-strip {
-      padding: clamp(1.85rem, 3vw, 2.65rem);
-      border-top-color: var(--hairline-bronze);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .cta-copy {
-      max-width: 66ch;
-    }
-
-    .cta-strip h3 {
-      font-size: clamp(1.25rem, 2vw, 1.55rem);
-      font-weight: 750;
-      margin-bottom: 0.4rem;
-    }
-
-    .cta-strip p {
-      font-size: 0.96rem;
-      color: var(--text-secondary);
-    }
-
-    footer {
-      max-width: var(--max-w);
-      margin: 3rem auto 0;
-      padding: 1.5rem var(--gutter) 0;
-      border-top: 1px solid var(--hairline-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      z-index: 200;
-      background: rgba(10, 13, 18, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #A7F3D0;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.72rem 1.15rem;
-      border-radius: var(--radius-sm);
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ==========================================================================
-       Responsive Breakpoints
-       ========================================================================== */
-    @media (max-width: 1080px) {
-      .hero-grid,
-      .cs-split-left,
-      .cs-split-right,
-      .avail-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .cs-split-left > *,
-      .cs-split-right > *,
-      .hero-grid > *,
-      .avail-grid > *,
-      .demo-panel,
-      .cs-narrative,
-      .table-wrap,
-      .svg-box {
-        min-width: 0;
-        max-width: 100%;
-      }
-      .cs-split-right .cs-narrative {
-        order: -1;
-      }
-      .services-grid,
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-right,
-      .portrait-hud {
-        min-height: 430px;
-      }
-      .nav-links {
-        display: none;
-      }
-      .mobile-toggle {
-        display: inline-flex;
-      }
-    }
-
     @media (max-width: 720px) {
-      .step-bar,
-      .compare-grid {
-        grid-template-columns: 1fr;
-      }
-      .step-link {
-        border-right: none;
-        border-bottom: 1px solid var(--hairline-soft);
-      }
-      .step-link:last-child {
-        border-bottom: none;
-      }
-      .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .id-card {
-        right: 6px;
-        bottom: 14px;
-      }
+      .wrap { width: calc(100% - 2.25rem); }
+      .services, .skills { grid-template-columns: 1fr; }
+      .steps, .kpis { grid-template-columns: repeat(2, 1fr); }
+      .panel { padding: 1.1rem; }
+      .actions .btn { flex: 1 1 100%; }
+      table, tbody, tr, td { display: block; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      tr { padding: .9rem 0; border-top: 1px solid var(--line); }
+      td { border: 0; padding: .2rem 0; display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
+      td:first-child { display: block; text-align: left; margin-bottom: .4rem; font-weight: 600; }
+      td:first-child small { font-weight: 400; }
+      td[data-label]::before { content: attr(data-label); color: var(--text-3); font-weight: 400; text-align: left; }
+      .facts div { grid-template-columns: 1fr; gap: .1rem; }
+      .bar { gap: 1px; }
+      .zoom-body img.wide { width: 1200px; max-width: none; }
     }
-
-    /* ==========================================================================
-       ATS-Friendly White-Background Print / Save PDF Stylesheet (2–3 Pages)
-       ========================================================================== */
-    @media print {
-      @page {
-        margin: 0.4in;
-        size: auto;
-      }
-
-      body {
-        background: #FFFFFF !important;
-        color: #262626 !important;
-        font-size: 9.5pt;
-        line-height: 1.38;
-      }
-
-      #bg3d,
-      .arch-bg,
-      .cursor-glow,
-      .scroll-progress,
-      .band-watermark,
-      .glare,
-      .reticle,
-      .topbar,
-      .mobile-drawer,
-      .section-rail,
-      .hero-actions,
-      .step-bar,
-      .demo-toolbar,
-      .pill-row,
-      .json-toggle-btn,
-      .json-drawer,
-      #heroClock,
-      #phtClock,
-      #windowBadge,
-      #copySummaryBtn,
-      .toast,
-      .skip-link,
-      .pulse-dot,
-      .portrait-glass-stage {
-        display: none !important;
-      }
-
-      .band,
-      .band-hero,
-      .band-footer {
-        padding-block: 0.65rem !important;
-        min-height: auto !important;
-        border-bottom: 1px solid #E5E5E5 !important;
-      }
-
-      .band-inner {
-        max-width: 100% !important;
-        padding-inline: 0 !important;
-      }
-
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-
-      .tilt-card,
-      .pop-z,
-      .pop-z-lg,
-      .portrait-wrap {
-        transform: none !important;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr 148px !important;
-        gap: 1rem !important;
-        align-items: start !important;
-      }
-
-      .hero-headline {
-        font-size: 19pt !important;
-        margin-bottom: 0.45rem !important;
-      }
-
-      .hero-headline .accent {
-        background: none !important;
-        -webkit-background-clip: initial !important;
-        background-clip: initial !important;
-        color: #8A5E35 !important;
-        filter: none !important;
-      }
-
-      .hero-intro {
-        margin-bottom: 0.4rem !important;
-        font-size: 9.5pt !important;
-      }
-
-      .hero-right,
-      .portrait-hud {
-        min-height: auto !important;
-        flex-direction: column !important;
-        align-items: center !important;
-      }
-
-      .portrait-wrap {
-        height: 140px !important;
-        max-width: 132px !important;
-      }
-
-      #portraitCanvas {
-        filter: none !important;
-        background: transparent !important;
-      }
-
-      .portrait-fallback {
-        width: 120px !important;
-        height: 135px !important;
-        margin-bottom: 0 !important;
-        -webkit-mask-image: none !important;
-        mask-image: none !important;
-        border: 1px solid #D4D4D4 !important;
-      }
-
-      .portrait-fallback::after {
-        display: none !important;
-      }
-
-      .id-card {
-        position: static !important;
-        width: 100% !important;
-        margin-top: 0.35rem;
-        background: #FFFFFF !important;
-        border: 1px solid #D4D4D4 !important;
-        box-shadow: none !important;
-        padding: 0.4rem 0.5rem !important;
-      }
-
-      .section-head {
-        margin-bottom: 0.6rem !important;
-      }
-
-      .section-title,
-      .cs-title {
-        font-size: 13pt !important;
-      }
-
-      .services-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 0.6rem !important;
-      }
-
-      .skills-grid,
-      .avail-grid,
-      .compare-grid {
-        grid-template-columns: 1fr 1fr !important;
-        gap: 0.6rem !important;
-      }
-
-      .cs-split-left,
-      .cs-split-right {
-        grid-template-columns: 1fr !important;
-        gap: 0.65rem !important;
-      }
-
-      .service-card,
-      .demo-panel,
-      .skill-card,
-      .tz-card,
-      .setup-card,
-      .cta-strip {
-        padding: 0.75rem 0.9rem !important;
-      }
-
-      .compare-card.dimmed {
-        opacity: 1 !important;
-      }
-
-      .glass,
-      .svg-box,
-      .outcome-banner,
-      .compare-card,
-      .kpi-card,
-      .table-wrap {
-        background: #FFFFFF !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        border: 1px solid #D4D4D4 !important;
-        box-shadow: none !important;
-        color: #262626 !important;
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      h1, h2, h3, h4,
-      .hero-headline,
-      .section-title,
-      .cs-title,
-      .id-nick,
-      .kpi-num,
-      .setup-row dd,
-      .compare-list strong {
-        color: #0A0C0F !important;
-        text-shadow: none !important;
-      }
-
-      .id-status,
-      .id-name,
-      .case-summary,
-      .service-card p,
-      .section-sub,
-      .tz-sentence,
-      .hero-intro,
-      .compare-list,
-      .cta-strip p,
-      footer,
-      .kpi-lbl,
-      .overlap-ticks {
-        color: #262626 !important;
-      }
-
-      .eyebrow,
-      .cs-badge,
-      .skill-cat,
-      .demo-label,
-      .compare-title,
-      .setup-row dt,
-      .tz-sentence strong,
-      code {
-        color: #8A5E35 !important;
-        background: #FAF6F0 !important;
-        border-color: #E5D4BE !important;
-      }
-
-      .chip,
-      .status-pill {
-        background: #F5F5F5 !important;
-        color: #171717 !important;
-        border: 1px solid #D4D4D4 !important;
-      }
-
-      .hour-slot.is-overlap {
-        background: #8A5E35 !important;
-      }
-
-      .svg-box svg {
-        min-width: 0;
-        width: 100%;
-      }
-
-      .svg-box svg rect {
-        fill: #FFFFFF !important;
-        stroke: #404040 !important;
-      }
-
-      .svg-box svg text {
-        fill: #0A0C0F !important;
-      }
-
-      th {
-        background: #F5F5F5 !important;
-        color: #0A0C0F !important;
-      }
-
-      th, td {
-        padding: 0.42rem 0.55rem !important;
-        border-bottom: 1px solid #D4D4D4 !important;
-        color: #262626 !important;
-      }
-
-      td code {
-        white-space: nowrap !important;
-      }
-
-      .section-head,
-      footer,
-      .cta-strip {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-
-      footer {
-        margin-top: 0.7rem !important;
-        padding: 0.55rem 0 0 !important;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip" href="#main">Skip to main content</a>
 
-  <!-- Top 2px Luminous Bronze Scroll-Progress Bar -->
-  <div class="scroll-progress" aria-hidden="true">
-    <div class="scroll-progress-fill" id="scrollProgressFill"></div>
-  </div>
-
-  <!-- Layer 0: Architectural Slats, Grid, Sunlit Bronze Shafts & Subtle Grain -->
-  <div class="arch-bg" aria-hidden="true">
-    <div class="arch-slats"></div>
-    <div class="arch-grid"></div>
-    <div class="arch-glow-right"></div>
-    <div class="arch-glow-left"></div>
-    <div class="arch-grain"></div>
-  </div>
-
-  <!-- Layer 1: Always-On 60fps 3D Wireframe Icosahedron & Constellation Canvas -->
-  <canvas id="bg3d" aria-hidden="true"></canvas>
-
-  <!-- Layer 2: Volumetric Warm Bronze Cursor Spotlight -->
-  <div class="cursor-glow" aria-hidden="true"></div>
-
-  <!-- Minimal Transparent Sticky Navbar -->
   <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#top" aria-label="Miggy Technical Operations Home">
-        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M6 34V8L20 22L34 8V34" stroke="#E6C49E" stroke-width="2.4" stroke-linejoin="miter" />
-          <path d="M12 34V18L20 26L28 18V34" stroke="#C89B6E" stroke-width="1.35" stroke-opacity="0.72" />
-          <rect x="18.5" y="5" width="3" height="3" fill="#E6C49E" />
-        </svg>
-        <span class="brand-text">
-          <span class="brand-name">MIGGY</span>
-          <span class="brand-sub">TECHNICAL OPERATIONS</span>
-        </span>
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Miggy, back to top">
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 34V8l14 14L34 8v26" stroke="#e2bc92" stroke-width="3"/></svg>
+        MIGGY
       </a>
-
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#what-i-do">What I Do</a>
-          <a href="#case-studies">Case Studies</a>
-          <a href="#skills">Skills</a>
-          <a href="#availability">Availability</a>
-        </nav>
-        <button type="button" class="btn-outline" id="printBtn">Save PDF</button>
-        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">What I do</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#availability">Availability</a>
+      </nav>
+      <a class="btn btn-sm" href="#contact">Contact</a>
     </div>
   </header>
 
-  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
-    <a href="#top">01 · Overview</a>
-    <a href="#what-i-do">02 · What I Do</a>
-    <a href="#case-studies">03 · Automation Pipeline</a>
-    <a href="#case-02">04 · Intake &amp; Follow-Up</a>
-    <a href="#case-03">05 · KPI Tracker</a>
-    <a href="#skills">06 · Skills &amp; Stack</a>
-    <a href="#availability">07 · Availability</a>
-  </nav>
-
-  <!-- Fixed Right-Edge Vertical Architectural Section Rail (Wide Desktops >= 1360px) -->
-  <aside class="section-rail" aria-label="Section navigation">
-    <a class="rail-link active" href="#top" data-rail="top"><span>01</span><span class="rail-dot"></span></a>
-    <a class="rail-link" href="#what-i-do" data-rail="what-i-do"><span>02</span><span class="rail-dot"></span></a>
-    <a class="rail-link" href="#case-studies" data-rail="case-studies"><span>03</span><span class="rail-dot"></span></a>
-    <a class="rail-link" href="#case-02" data-rail="case-02"><span>04</span><span class="rail-dot"></span></a>
-    <a class="rail-link" href="#case-03" data-rail="case-03"><span>05</span><span class="rail-dot"></span></a>
-    <a class="rail-link" href="#skills" data-rail="skills"><span>06</span><span class="rail-dot"></span></a>
-    <a class="rail-link" href="#availability" data-rail="availability"><span>07</span><span class="rail-dot"></span></a>
-  </aside>
-
   <main id="main">
-    <!-- ======================================================================
-         BAND 01 — Full-Viewport Architectural Hero
-         ====================================================================== -->
-    <section id="top" class="band band-hero" data-band="top" aria-label="Introduction">
-      <div class="band-watermark" aria-hidden="true">01</div>
-      <div class="band-inner hero-stack">
-        <div class="hero-grid">
-          <div>
-            <span class="eyebrow">AUTOMATION · CLOUD · OPERATIONS</span>
-            <h1 class="hero-headline">
-              A WORLD OF<br />
-              <span class="accent">AUTOMATION</span> AND<br />
-              RELIABLE SYSTEMS
-            </h1>
-            <p class="hero-intro">
-              Part-time remote workflow automation, structured Google Sheets systems, Python scripting, and AWS cloud support—built with human review so nothing fires by accident.
-            </p>
-            <div class="hero-actions">
-              <a class="btn-bracket" href="#case-studies">[ EXPLORE CASE STUDIES ]</a>
-              <a class="hero-link" href="#availability">Check Timezone Overlap &#8594;</a>
-            </div>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Operations tracking · Follow-up automation</span>
+          <h1>Keep every lead tracked and <span>every follow-up on time.</span></h1>
+          <p class="lede">I'm Miggy, a part-time operations and automation assistant in the Philippines. I build Google Sheets trackers and n8n automations that prepare the work and leave the final send to you.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://www.onlinejobs.ph/jobseekers/info/5575671" target="_blank" rel="noopener" data-contact="ojph">Message me on OnlineJobs.ph</a>
+            <a class="btn" href="#work">See my work</a>
           </div>
+        </div>
+        <figure class="portrait">
+          <img src="portrait.webp" width="700" height="700" alt="Portrait of John Miguel P. Sarmiento (Miggy)" fetchpriority="high" />
+          <figcaption>
+            <strong>John Miguel P. Sarmiento</strong>
+            <span class="status">Available part-time</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-          <div class="hero-right">
-            <div class="portrait-hud tilt-card" data-tilt="4">
-              <div class="portrait-glass-stage" aria-hidden="true">
-                <div class="glare"></div>
-              </div>
-              <span class="reticle reticle-tl" aria-hidden="true"></span>
-              <span class="reticle reticle-tr" aria-hidden="true"></span>
-              <span class="reticle reticle-bl" aria-hidden="true"></span>
+    <section class="section alt" id="services">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">What I do</span>
+          <h2>What I can take off your plate</h2>
+        </div>
+        <ul class="services">
+          <li><span class="num">01</span><h3>Lead and operations trackers</h3><p>I turn scattered notes into one clean Google Sheet, so you can see what's new, what's waiting, and what's overdue.</p></li>
+          <li><span class="num">02</span><h3>Follow-up automation</h3><p>I set up n8n workflows that log new requests, remove duplicates, and prepare replies for you to review.</p></li>
+          <li><span class="num">03</span><h3>Data cleanup and research</h3><p>I clean up messy records, check details, and hand back organized data you can use.</p></li>
+          <li><span class="num">04</span><h3>SOPs &amp; workflow documentation</h3><p>I turn messy recurring tasks into clean, step-by-step operating procedures your team can actually follow.</p></li>
+        </ul>
+      </div>
+    </section>
 
-              <div class="portrait-wrap">
-                <canvas id="portraitCanvas" aria-label="Portrait of John Miguel P. Sarmiento (Miggy)"></canvas>
-                <div class="portrait-fallback" id="portraitFallback">
-                  <img
-                    id="portraitSourceImg"
-                    src="./portrait.jpg"
-                    alt="Portrait of John Miguel P. Sarmiento (Miggy)"
-                  />
-                  <div class="portrait-monogram" id="portraitMonogram">MIGGY</div>
+    <section class="section" id="samples">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Quick look</span>
+          <h2>Meet me and see samples of my work</h2>
+        </div>
+        <div class="samples">
+          <figure class="media">
+            <video controls playsinline preload="none" poster="intro-poster.webp" width="1280" height="720" aria-label="60-second intro video from Miggy, with on-screen captions">
+              <source src="intro.mp4" type="video/mp4" />
+              <a href="intro.mp4">Watch the intro video</a>
+            </video>
+            <figcaption><strong>60-second intro.</strong> How I work and when I'm available.</figcaption>
+          </figure>
+          <figure class="media">
+            <a href="sample-sop.webp" data-zoom="Sample SOP" aria-label="Enlarge sample SOP"><img src="sample-sop.webp" width="1344" height="756" loading="lazy" alt="Sample SOP for daily client inquiry intake and approval. Steps: validate and deduplicate the inquiry, flag missing info, draft a reply with n8n and Claude, then route it to the owner for approval." /></a>
+            <figcaption><strong>Sample SOP.</strong> Daily client inquiry intake and approval. Select to enlarge.</figcaption>
+          </figure>
+          <figure class="media media-wide">
+            <a href="n8n-workflow.webp" data-zoom="n8n workflow" data-wide aria-label="Enlarge n8n workflow screenshot"><img src="n8n-workflow.webp" width="1523" height="334" loading="lazy" alt="n8n workflow that reads settings and records from Google Sheets, fills in and validates IDs, and alerts the owner on Telegram when a check is blocked." /></a>
+            <figcaption><strong>n8n safety check.</strong> This workflow validates records in Google Sheets and alerts the owner on Telegram if something needs to be blocked. Select to enlarge.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="work">
+      <div class="wrap">
+        <article class="case" id="case-1">
+          <div class="case-grid">
+            <div>
+              <div class="case-meta"><span class="eyebrow">Case study 01</span><span class="tag">Self-built project · Sample data shown</span></div>
+              <h2>Research and outreach drafts you review first</h2>
+              <dl class="story">
+                <div><dt>Problem</dt><dd>Researching opportunities and writing outreach by hand takes hours, and unchecked automation can send duplicates or wrong details.</dd></div>
+                <div><dt>What I built</dt><dd>A workflow that collects new listings, skips ones already tracked, checks each against set rules, and sends a ready-to-review draft to Telegram.</dd></div>
+                <div><dt>What changes for you</dt><dd>You review prepared drafts and decide what gets sent. The same setup can handle sales leads or supplier research.</dd></div>
+              </dl>
+              <p class="tech">Built with n8n, Google Sheets, Telegram, and JavaScript checks.</p>
+            </div>
+            <div class="stack">
+              <div class="panel">
+                <p class="panel-label" id="simLabel">Try the workflow</p>
+                <div class="pills" role="group" aria-labelledby="simLabel">
+                  <button type="button" class="pill" data-sim="clean" aria-pressed="true">Complete details</button>
+                  <button type="button" class="pill" data-sim="missing" aria-pressed="false">Missing budget</button>
+                  <button type="button" class="pill" data-sim="dup" aria-pressed="false">Duplicate</button>
                 </div>
+                <ol class="steps" id="steps">
+                  <li data-state="ok">Collect record</li>
+                  <li data-state="ok">Check for duplicates</li>
+                  <li data-state="ok">Apply rules</li>
+                  <li data-state="ok">Send draft for review</li>
+                </ol>
+                <p class="outcome" id="outcome" aria-live="polite">New record with all details present. Draft prepared and waiting for your review.</p>
               </div>
-
-              <aside class="id-card pop-z-lg" aria-label="Identity and availability">
-                <div class="id-nick">MIGGY</div>
-                <div class="id-name">John Miguel P. Sarmiento</div>
-                <div class="id-status">
-                  <span class="pulse-dot" aria-hidden="true"></span>
-                  <span>Available · Evenings PHT</span>
-                </div>
-                <div class="id-time" id="heroClock">PHT --:--:-- --</div>
-              </aside>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Panoramic Transparent 3-Step Glass Jump Bar -->
-        <nav class="glass step-bar" aria-label="Jump to case studies">
-          <a class="step-link" href="#case-studies">
-            <span class="step-meta">
-              <span class="step-num">01 <span>/</span></span>
-              <span class="step-label">AUTOMATION PIPELINE</span>
-            </span>
-            <span class="step-arrow" aria-hidden="true">&#8595;</span>
-          </a>
-          <a class="step-link" href="#case-02">
-            <span class="step-meta">
-              <span class="step-num">02 <span>/</span></span>
-              <span class="step-label">INTAKE &amp; FOLLOW-UP</span>
-            </span>
-            <span class="step-arrow" aria-hidden="true">&#8595;</span>
-          </a>
-          <a class="step-link" href="#case-03">
-            <span class="step-meta">
-              <span class="step-num">03 <span>/</span></span>
-              <span class="step-label">KPI TRACKER</span>
-            </span>
-            <span class="step-arrow" aria-hidden="true">&#8595;</span>
-          </a>
-        </nav>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         BAND 02 — What I Can Take Off Your Plate
-         ====================================================================== -->
-    <section id="what-i-do" class="band reveal" data-band="what-i-do" aria-label="What I Can Take Off Your Plate">
-      <div class="band-watermark" aria-hidden="true">02</div>
-      <div class="band-inner">
-        <div class="section-head">
-          <span class="eyebrow">02 / HOW I HELP</span>
-          <h2 class="section-title">What I Can Take Off Your Plate</h2>
-          <p class="section-sub">Practical, well-documented support for teams that want clean data, safe automation, and dependable evening execution.</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="glass tilt-card service-card" data-tilt="4">
-            <div class="glare" aria-hidden="true"></div>
-            <span class="service-icon pop-z" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="6" height="6" rx="1.5" />
-                <rect x="15" y="15" width="6" height="6" rx="1.5" />
-                <path d="M9 6h4a2 2 0 0 1 2 2v7" />
-              </svg>
-            </span>
-            <h3 class="pop-z">Workflow Automation</h3>
-            <p>Connect tools with self-hosted n8n, REST APIs, and webhooks, with human approval steps before anything sends to clients.</p>
-          </article>
-
-          <article class="glass tilt-card service-card" data-tilt="4">
-            <div class="glare" aria-hidden="true"></div>
-            <span class="service-icon pop-z" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="16" rx="2" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-                <line x1="9" y1="10" x2="9" y2="20" />
-              </svg>
-            </span>
-            <h3 class="pop-z">Sheets, Research &amp; Ops</h3>
-            <p>Turn messy spreadsheets into clean multi-tab trackers with deduplication, KPI dashboards, and verified research.</p>
-          </article>
-
-          <article class="glass tilt-card service-card" data-tilt="4">
-            <div class="glare" aria-hidden="true"></div>
-            <span class="service-icon pop-z" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </span>
-            <h3 class="pop-z">Python, Data &amp; AWS Support</h3>
-            <p>Handle backend scripting (Python 3.12), PostgreSQL/SQLite data cleanup, Docker basics, and AWS support (EC2, S3, IAM, VPC, Lambda, RDS).</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         BAND 03 — Case Study 01: Human-in-the-Loop Automation Pipeline
-         ====================================================================== -->
-    <section id="case-studies" class="band reveal" data-band="case-studies" aria-label="Case Study 01">
-      <div class="band-watermark" aria-hidden="true">03</div>
-      <div class="band-inner cs-split-left" id="case-01">
-        <div class="cs-narrative">
-          <span class="eyebrow">03 / CASE STUDY 01</span>
-          <span class="cs-badge">Self-Built · Sanitized</span>
-          <h2 class="cs-title">Human-in-the-Loop Automation Pipeline</h2>
-          <p class="case-summary">
-            Automated research and drafting only helps when it blocks duplicates and never sends unverified claims. I built a modular self-hosted n8n pipeline that deduplicates incoming records, applies deterministic JavaScript guardrails, and routes copy-ready drafts to Telegram for manual review.
-          </p>
-          <div class="tag-row">
-            <span class="chip">n8n (Docker)</span>
-            <span class="chip">Google Sheets API</span>
-            <span class="chip">Telegram Bot API</span>
-            <span class="chip">REST APIs</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">Header Auth</span>
-          </div>
-        </div>
-
-        <div class="glass tilt-card demo-panel" data-tilt="3.5">
-          <div class="glare" aria-hidden="true"></div>
-          <div class="demo-toolbar">
-            <span class="demo-label">PIPELINE SIMULATOR</span>
-            <div class="pill-row" role="group" aria-label="Pipeline scenarios">
-              <button type="button" class="pill-btn active" data-sim="clean">Clean Match</button>
-              <button type="button" class="pill-btn" data-sim="tbd">Missing Rate (TBD)</button>
-              <button type="button" class="pill-btn" data-sim="dup">Duplicate Entry</button>
+        <article class="case" id="case-2">
+          <div class="case-grid">
+            <div>
+              <div class="case-meta"><span class="eyebrow">Case study 02</span><span class="tag">Demo project · Sample data</span></div>
+              <h2>Every inquiry logged, every follow-up scheduled</h2>
+              <dl class="story">
+                <div><dt>Problem</dt><dd>When inquiries arrive across different chats and inboxes, some get missed and follow-ups are forgotten.</dd></div>
+                <div><dt>How it works</dt><dd>Each inquiry is checked for missing details, saved in one place, and given a follow-up date. Overdue items come back to you with a draft reply.</dd></div>
+                <div><dt>What changes for you</dt><dd>You get one list of who needs a reply, and nothing goes to a customer without your approval.</dd></div>
+              </dl>
+              <p class="tech">Built with Python, PostgreSQL or SQLite, and Docker.</p>
+            </div>
+            <div class="panel">
+              <p class="panel-label" id="baLabel">Compare one inquiry</p>
+              <div class="pills" role="group" aria-labelledby="baLabel">
+                <button type="button" class="pill" data-ba="before" aria-pressed="false">Before</button>
+                <button type="button" class="pill" data-ba="after" aria-pressed="true">After</button>
+              </div>
+              <div aria-live="polite">
+                <ul class="compare" data-mode="before" hidden>
+                  <li>A customer inquiry arrives without a budget or timeline.</li>
+                  <li>Details are scattered across chats and notes.</li>
+                  <li>The follow-up is forgotten, and there's no record of it.</li>
+                </ul>
+                <ul class="compare" data-mode="after">
+                  <li>Each new inquiry is checked and missing details are flagged.</li>
+                  <li>It's saved in one place with a follow-up due in 4 days.</li>
+                  <li>If it becomes overdue, you get a summary and a draft reply to approve.</li>
+                </ul>
+              </div>
             </div>
           </div>
+        </article>
 
-          <div class="svg-box">
-            <svg viewBox="0 0 680 92" role="img" aria-label="1. Receive Input to 2. Deduplicate to 3. Rule Guardrails to 4. Human Review" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#E6C49E" />
-                </marker>
-              </defs>
-
-              <line class="pulse-line" x1="150" y1="46" x2="178" y2="46" stroke="#E6C49E" stroke-width="1.6" marker-end="url(#arr1)" />
-              <line class="pulse-line" x1="322" y1="46" x2="350" y2="46" stroke="#E6C49E" stroke-width="1.6" marker-end="url(#arr1)" />
-              <line class="pulse-line" x1="494" y1="46" x2="522" y2="46" stroke="#E6C49E" stroke-width="1.6" marker-end="url(#arr1)" />
-
-              <g class="flow-node" id="fn1">
-                <rect x="6" y="14" width="144" height="64" rx="10" fill="rgba(14,17,23,0.9)" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
-                <text x="78" y="41" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F5F2EC">1. Receive Input</text>
-                <text x="78" y="59" text-anchor="middle" font-size="10" fill="#B8B2A7">Listing / Webhook</text>
-              </g>
-
-              <g class="flow-node" id="fn2">
-                <rect x="178" y="14" width="144" height="64" rx="10" fill="rgba(14,17,23,0.9)" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
-                <text x="250" y="41" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F5F2EC">2. Deduplicate</text>
-                <text x="250" y="59" text-anchor="middle" font-size="10" fill="#B8B2A7">Unique ID check</text>
-              </g>
-
-              <g class="flow-node" id="fn3">
-                <rect x="350" y="14" width="144" height="64" rx="10" fill="rgba(14,17,23,0.9)" stroke="rgba(200,155,110,0.42)" stroke-width="1.2" />
-                <text x="422" y="41" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F5F2EC">3. Rule Guardrails</text>
-                <text x="422" y="59" text-anchor="middle" font-size="10" fill="#E6C49E">Caps &amp; Fact Checks</text>
-              </g>
-
-              <g class="flow-node" id="fn4">
-                <rect x="522" y="14" width="152" height="64" rx="10" fill="rgba(138,94,53,0.34)" stroke="#E6C49E" stroke-width="1.3" />
-                <text x="598" y="41" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F5F2EC">4. Human Review</text>
-                <text x="598" y="59" text-anchor="middle" font-size="10" fill="#F4E6D3">Manual Send Only</text>
-              </g>
-            </svg>
-          </div>
-
-          <div class="outcome-banner" aria-live="polite">
-            <span id="simOutcomeText">Clean match — draft prepared with verified facts and queued for manual approval.</span>
-            <button type="button" class="json-toggle-btn" id="jsonToggleBtn" aria-expanded="false">Peek at JSON</button>
-          </div>
-
-          <div class="json-drawer" id="jsonDrawer">
-            <pre id="simJsonPre">{}</pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         BAND 04 — Case Study 02: Operations Intake & Follow-Up System
-         ====================================================================== -->
-    <section id="case-02" class="band reveal" data-band="case-02" aria-label="Case Study 02">
-      <div class="band-watermark" aria-hidden="true">04</div>
-      <div class="band-inner cs-split-right">
-        <div class="glass tilt-card demo-panel" data-tilt="3.5">
-          <div class="glare" aria-hidden="true"></div>
-          <div class="demo-toolbar">
-            <span class="demo-label">COMPARE WORKFLOW</span>
-            <div class="pill-row" role="group" aria-label="Before and after toggle">
-              <button type="button" class="pill-btn" data-ba="before">Before (Messy Inbox)</button>
-              <button type="button" class="pill-btn active" data-ba="after">After (Structured System)</button>
+        <article class="case case-wide" id="case-3">
+          <div class="case-grid">
+            <div>
+              <div class="case-meta"><span class="eyebrow">Case study 03</span><span class="tag">Interactive sample · Fictional data</span></div>
+              <h2>A customer inquiry tracker you can read in seconds</h2>
             </div>
+            <dl class="story">
+              <div><dt>Problem</dt><dd>When notes, statuses, and totals share one tab, it's hard to trust the numbers or spot overdue follow-ups.</dd></div>
+              <div><dt>How it works</dt><dd>Records, the dashboard, settings, and drafts each get their own tab. Counts update automatically.</dd></div>
+              <div><dt>What changes for you</dt><dd>You can open the sheet and see right away which customers need attention.</dd></div>
+            </dl>
           </div>
-
-          <div class="svg-box">
-            <svg viewBox="0 0 760 88" role="img" aria-label="Sample Inquiry to Python Validator to Isolated DB to Follow-Up Prep to Owner Gate to Audit Log" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#E6C49E" />
-                </marker>
-              </defs>
-
-              <line class="pulse-line" x1="112" y1="44" x2="132" y2="44" stroke="#E6C49E" stroke-width="1.5" marker-end="url(#arr2)" />
-              <line class="pulse-line" x1="246" y1="44" x2="266" y2="44" stroke="#E6C49E" stroke-width="1.5" marker-end="url(#arr2)" />
-              <line class="pulse-line" x1="380" y1="44" x2="400" y2="44" stroke="#E6C49E" stroke-width="1.5" marker-end="url(#arr2)" />
-              <line class="pulse-line" x1="514" y1="44" x2="534" y2="44" stroke="#E6C49E" stroke-width="1.5" marker-end="url(#arr2)" />
-              <line class="pulse-line" x1="640" y1="44" x2="660" y2="44" stroke="#E6C49E" stroke-width="1.5" marker-end="url(#arr2)" />
-
-              <rect x="4" y="14" width="108" height="60" rx="8" fill="rgba(14,17,23,0.9)" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
-              <text x="58" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F5F2EC">Sample Inquiry</text>
-              <text x="58" y="56" text-anchor="middle" font-size="9.5" fill="#B8B2A7">Synthetic payload</text>
-
-              <rect x="132" y="14" width="114" height="60" rx="8" fill="rgba(14,17,23,0.9)" stroke="rgba(200,155,110,0.45)" stroke-width="1.2" />
-              <text x="189" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F5F2EC">Python Validator</text>
-              <text x="189" y="56" text-anchor="middle" font-size="9.5" fill="#E6C49E">Field checks</text>
-
-              <rect x="266" y="14" width="114" height="60" rx="8" fill="rgba(14,17,23,0.9)" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
-              <text x="323" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F5F2EC">Isolated DB</text>
-              <text x="323" y="56" text-anchor="middle" font-size="9.5" fill="#B8B2A7">Postgres / SQLite</text>
-
-              <rect x="400" y="14" width="114" height="60" rx="8" fill="rgba(14,17,23,0.9)" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
-              <text x="457" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F5F2EC">Follow-Up Prep</text>
-              <text x="457" y="56" text-anchor="middle" font-size="9.5" fill="#B8B2A7">Due-date queue</text>
-
-              <rect x="534" y="14" width="106" height="60" rx="8" fill="rgba(138,94,53,0.34)" stroke="#E6C49E" stroke-width="1.3" />
-              <text x="587" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F5F2EC">Owner Gate</text>
-              <text x="587" y="56" text-anchor="middle" font-size="9.5" fill="#F4E6D3">Approve / Hold</text>
-
-              <rect x="660" y="14" width="96" height="60" rx="8" fill="rgba(14,17,23,0.9)" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
-              <text x="708" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F5F2EC">Audit Log</text>
-              <text x="708" y="56" text-anchor="middle" font-size="9.5" fill="#B8B2A7">Status row</text>
-            </svg>
-          </div>
-
-          <div class="compare-grid">
-            <div class="compare-card dimmed" id="baBefore">
-              <div class="compare-title">Before · Messy Inbox</div>
-              <ul class="compare-list">
-                <li><strong>Project Inquiry A</strong> arrives missing budget and target timeline.</li>
-                <li>Details sit scattered across chat threads and sticky notes.</li>
-                <li>Follow-up reminder is forgotten after 4 days with no audit trail.</li>
-              </ul>
+          <div class="panel">
+            <p class="panel-label" id="filterLabel">Select a total to filter</p>
+            <div class="kpis" role="group" aria-labelledby="filterLabel">
+              <button type="button" class="kpi" data-filter="all" aria-pressed="true"><b>4</b> inquiries</button>
+              <button type="button" class="kpi" data-filter="wait" aria-pressed="false"><b>2</b> awaiting reply</button>
+              <button type="button" class="kpi" data-filter="booked" aria-pressed="false"><b>1</b> booked</button>
+              <button type="button" class="kpi" data-filter="due" aria-pressed="false"><b>1</b> follow-up due</button>
             </div>
-
-            <div class="compare-card focused" id="baAfter">
-              <div class="compare-title">After · Structured System</div>
-              <ul class="compare-list">
-                <li><strong>Python 3.12 validator</strong> parses Project Inquiry A and flags missing fields cleanly.</li>
-                <li>Saved to isolated <strong>PostgreSQL / SQLite</strong> with a 4-day follow-up due date.</li>
-                <li>Overdue summary + draft reply routed to the owner for manual approval.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="cs-narrative">
-          <span class="eyebrow">04 / CASE STUDY 02</span>
-          <span class="cs-badge">Synthetic Demo</span>
-          <h2 class="cs-title">Operations Intake &amp; Follow-Up System</h2>
-          <p class="case-summary">
-            Unstructured inquiries lead to missed follow-ups, while fully automated replies risk quoting the wrong scope. This pattern validates incoming requests in Python, stores them in an isolated SQL database, and queues due follow-ups for owner approval before anything is sent.
-          </p>
-          <div class="tag-row">
-            <span class="chip">Python 3.12</span>
-            <span class="chip">PostgreSQL 17</span>
-            <span class="chip">SQLite</span>
-            <span class="chip">Docker</span>
-            <span class="chip">REST APIs</span>
-            <span class="chip">Git</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         BAND 05 — Case Study 03: Structured KPI & Lead Tracker
-         ====================================================================== -->
-    <section id="case-03" class="band reveal" data-band="case-03" aria-label="Case Study 03">
-      <div class="band-watermark" aria-hidden="true">05</div>
-      <div class="band-inner">
-        <div class="section-head">
-          <span class="eyebrow">05 / CASE STUDY 03</span>
-          <div style="margin-bottom: 0.75rem;"><span class="cs-badge">Interactive Sample</span></div>
-          <h2 class="section-title">Structured KPI &amp; Lead Tracker</h2>
-          <p class="section-sub">
-            Operational sheets break when raw notes, status updates, and KPI counts are mixed on one tab. Separating <code>Records</code>, <code>Dashboard</code>, <code>Config</code>, and <code>Drafts</code> keeps every count trustworthy and every overdue item visible in seconds.
-          </p>
-        </div>
-
-        <div class="glass tilt-card demo-panel" data-tilt="2.5">
-          <div class="glare" aria-hidden="true"></div>
-          <div class="demo-toolbar">
-            <span class="demo-label">FILTER BY STAGE</span>
-            <div class="pill-row" role="group" aria-label="Filter tracker rows">
-              <button type="button" class="pill-btn active" data-filter="all">All</button>
-              <button type="button" class="pill-btn" data-filter="pending">Pending</button>
-              <button type="button" class="pill-btn" data-filter="approved">Approved</button>
-              <button type="button" class="pill-btn" data-filter="due">Follow-Up Due</button>
-            </div>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi-card active" data-kpi="all">
-              <div class="kpi-num">4</div>
-              <div class="kpi-lbl">Total</div>
-            </div>
-            <div class="kpi-card" data-kpi="pending">
-              <div class="kpi-num">2</div>
-              <div class="kpi-lbl">Pending</div>
-            </div>
-            <div class="kpi-card" data-kpi="approved">
-              <div class="kpi-num">1</div>
-              <div class="kpi-lbl">Approved</div>
-            </div>
-            <div class="kpi-card" data-kpi="due">
-              <div class="kpi-num">1</div>
-              <div class="kpi-lbl">Follow-Up Due</div>
-            </div>
-          </div>
-
-          <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Sample Item</th>
-                  <th>Rate / Scope</th>
-                  <th>Score</th>
-                  <th>Stage</th>
-                  <th>Next Action</th>
-                </tr>
-              </thead>
-              <tbody id="trackerRows">
-                <tr data-stage="due">
-                  <td><code>SYN-101</code></td>
-                  <td>Operations Support — Team A</td>
-                  <td>$6/hr · 10 hrs/wk</td>
-                  <td>84</td>
-                  <td><span class="status-pill pill-due">Follow-Up Due</span></td>
-                  <td>Manual bump drafted for review</td>
-                </tr>
-                <tr data-stage="approved">
-                  <td><code>SYN-102</code></td>
-                  <td>Research &amp; Sheets Admin — Team B</td>
-                  <td>Quote · Part-time</td>
-                  <td>76</td>
-                  <td><span class="status-pill pill-approved">Approved</span></td>
-                  <td>Verify rate scope before sending</td>
-                </tr>
-                <tr data-stage="pending">
-                  <td><code>SYN-103</code></td>
-                  <td>Workflow Automation — Team C</td>
-                  <td>TBD · Part-time</td>
-                  <td>74</td>
-                  <td><span class="status-pill pill-pending">Pending</span></td>
-                  <td>Capped at 74 (missing rate flag)</td>
-                </tr>
-                <tr data-stage="pending">
-                  <td><code>SYN-104</code></td>
-                  <td>Data Cleanup &amp; Tagging — Team D</td>
-                  <td>$3.50/hr · 15 hrs/wk</td>
-                  <td>71</td>
-                  <td><span class="status-pill pill-pending">Pending</span></td>
-                  <td>Check schedule overlap manually</td>
-                </tr>
+              <thead><tr><th scope="col">Customer inquiry</th><th scope="col">Quote value</th><th scope="col">Stage</th><th scope="col">Follow-up date</th><th scope="col">Next step</th></tr></thead>
+              <tbody id="rows">
+                <tr data-stage="due"><td>Office cleaning<small>Customer A</small></td><td class="money" data-label="Quote value">$1,200</td><td data-label="Stage"><span class="badge b-due">Follow-up due</span></td><td data-label="Follow-up date">Jan 6</td><td data-label="Next step">Send follow-up on quote</td></tr>
+                <tr data-stage="booked"><td>Website refresh<small>Customer B</small></td><td class="money" data-label="Quote value">$2,500</td><td data-label="Stage"><span class="badge b-booked">Booked</span></td><td data-label="Follow-up date">Jan 8</td><td data-label="Next step">Confirm start date</td></tr>
+                <tr data-stage="wait"><td>Monthly bookkeeping<small>Customer C</small></td><td class="money" data-label="Quote value">$450</td><td data-label="Stage"><span class="badge b-wait">Awaiting reply</span></td><td data-label="Follow-up date">Jan 11</td><td data-label="Next step">Check for a response</td></tr>
+                <tr data-stage="wait"><td>Equipment repair<small>Customer D</small></td><td class="money" data-label="Quote value">$780</td><td data-label="Stage"><span class="badge b-wait">Awaiting reply</span></td><td data-label="Follow-up date">Jan 12</td><td data-label="Next step">Check for a response</td></tr>
               </tbody>
             </table>
           </div>
+          <p class="tech" style="margin-top:1.25rem">Built with Google Sheets or Excel, COUNTIFS, and data validation.</p>
+        </article>
+      </div>
+    </section>
 
-          <div class="tag-row">
-            <span class="chip">Google Sheets</span>
-            <span class="chip">Excel</span>
-            <span class="chip">COUNTIFS</span>
-            <span class="chip">Data Validation</span>
-            <span class="chip">Web Research</span>
-          </div>
+    <section class="section" id="skills">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Skills</span>
+          <h2>Tools I work with</h2>
+        </div>
+        <div class="skills">
+          <div><h3>Main tools</h3><ul class="chips main"><li>Google Sheets</li><li>Excel</li><li>Google Workspace</li><li>n8n</li><li>Claude</li><li>Telegram bots</li><li>AI tools</li></ul></div>
+          <div><h3>Technical</h3><ul class="chips"><li>Python</li><li>SQL</li><li>REST APIs</li><li>Webhooks</li><li>Docker</li><li>Git</li></ul></div>
+          <div><h3>Operations</h3><ul class="chips"><li>Data cleanup</li><li>Web research</li><li>Documentation</li><li>SOP writing</li><li>C2 English</li></ul></div>
+          <div><h3>Also familiar with</h3><ul class="chips minor"><li>AWS basics (EC2, S3, IAM, RDS)</li><li>Linux (Pop!_OS)</li></ul></div>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         BAND 06 — Skills & Stack (Spacious 2x2 Architectural Glass Grid)
-         ====================================================================== -->
-    <section id="skills" class="band reveal" data-band="skills" aria-label="Skills and stack">
-      <div class="band-watermark" aria-hidden="true">06</div>
-      <div class="band-inner">
-        <div class="section-head">
-          <span class="eyebrow">06 / TOOLS &amp; CAPABILITIES</span>
-          <h2 class="section-title">Skills &amp; Stack</h2>
+    <section class="section alt" id="availability">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Availability</span>
+          <h2>When I'm available</h2>
         </div>
-
-        <div class="skills-grid">
-          <article class="glass tilt-card skill-card" data-tilt="3.5">
-            <div class="glare" aria-hidden="true"></div>
-            <div class="skill-cat pop-z">Automation &amp; APIs</div>
-            <div class="skill-chips">
-              <span class="chip">n8n (self-hosted)</span>
-              <span class="chip">REST APIs</span>
-              <span class="chip">Webhooks</span>
-              <span class="chip">Telegram Bot API</span>
-              <span class="chip">JSON Validation</span>
-              <span class="chip">Header Auth</span>
-              <span class="chip">AI Tools</span>
+        <div class="avail">
+          <div class="panel">
+            <p class="panel-label">My hours in your time zone</p>
+            <div class="clock-row"><span class="clock" id="clock">--:-- PHT</span><span class="tag" id="nowBadge"></span></div>
+            <div class="pills" role="group" aria-label="Select your time zone">
+              <button type="button" class="pill" data-tz="America/New_York" aria-pressed="true">US East</button>
+              <button type="button" class="pill" data-tz="America/Los_Angeles" aria-pressed="false">US West</button>
+              <button type="button" class="pill" data-tz="Europe/London" aria-pressed="false">UK</button>
+              <button type="button" class="pill" data-tz="Europe/Berlin" aria-pressed="false">Europe (CET)</button>
+              <button type="button" class="pill" data-tz="Australia/Sydney" aria-pressed="false">Australia (Sydney)</button>
             </div>
-          </article>
-
-          <article class="glass tilt-card skill-card" data-tilt="3.5">
-            <div class="glare" aria-hidden="true"></div>
-            <div class="skill-cat pop-z">Code &amp; Databases</div>
-            <div class="skill-chips">
-              <span class="chip">Python 3.12</span>
-              <span class="chip">Node.js</span>
-              <span class="chip">SQL</span>
-              <span class="chip">PostgreSQL 17</span>
-              <span class="chip">SQLite</span>
-              <span class="chip">Git</span>
-              <span class="chip">Linux (Pop!_OS)</span>
-            </div>
-          </article>
-
-          <article class="glass tilt-card skill-card" data-tilt="3.5">
-            <div class="glare" aria-hidden="true"></div>
-            <div class="skill-cat pop-z">Cloud &amp; Containers</div>
-            <div class="skill-chips">
-              <span class="chip">Docker</span>
-              <span class="chip">AWS EC2</span>
-              <span class="chip">AWS S3</span>
-              <span class="chip">AWS IAM</span>
-              <span class="chip">AWS VPC</span>
-              <span class="chip">AWS Lambda</span>
-              <span class="chip">AWS RDS</span>
-            </div>
-          </article>
-
-          <article class="glass tilt-card skill-card" data-tilt="3.5">
-            <div class="glare" aria-hidden="true"></div>
-            <div class="skill-cat pop-z">Operations &amp; Communication</div>
-            <div class="skill-chips">
-              <span class="chip">Google Workspace</span>
-              <span class="chip">Google Sheets &amp; Excel</span>
-              <span class="chip">Structured Web Research</span>
-              <span class="chip">Documentation</span>
-              <span class="chip">Social Media / TikTok LIVE Support</span>
-              <span class="chip">C2 English</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         BAND 07 — Availability, 1-Click Timezone Overlap, Setup & Footer CTA
-         ====================================================================== -->
-    <section id="availability" class="band band-footer reveal" data-band="availability" aria-label="Availability and setup">
-      <div class="band-watermark" aria-hidden="true">07</div>
-      <div class="band-inner">
-        <div class="section-head">
-          <span class="eyebrow">07 / SCHEDULE &amp; WORKSTATION</span>
-          <h2 class="section-title">Availability &amp; Setup</h2>
-        </div>
-
-        <div class="avail-grid">
-          <div class="glass tilt-card tz-card" data-tilt="3.5">
-            <div class="glare" aria-hidden="true"></div>
-            <div class="tz-head">
-              <div>
-                <div class="demo-label">DO OUR HOURS OVERLAP?</div>
-                <div class="tz-clock-val" id="phtClock">--:--:-- --</div>
-              </div>
-              <span class="window-badge pop-z" id="windowBadge">Checking...</span>
-            </div>
-
-            <div class="pill-row" role="group" aria-label="Select your timezone">
-              <button type="button" class="pill-btn active" data-tz="America/New_York" data-tz-name="US East">US East</button>
-              <button type="button" class="pill-btn" data-tz="America/Los_Angeles" data-tz-name="US West">US West</button>
-              <button type="button" class="pill-btn" data-tz="Europe/London" data-tz-name="UK">UK</button>
-              <button type="button" class="pill-btn" data-tz="Europe/Berlin" data-tz-name="Europe (CET)">Europe (CET)</button>
-              <button type="button" class="pill-btn" data-tz="Australia/Sydney" data-tz-name="Australia (AEST)">Australia (AEST)</button>
-            </div>
-
-            <p class="tz-sentence" id="tzSentence">Calculating your local overlap hours...</p>
-
-            <div>
-              <div class="overlap-bar" id="overlapBar" aria-label="24-hour local overlap bar"></div>
-              <div class="overlap-ticks">
-                <span>12 AM</span>
-                <span>6 AM</span>
-                <span>12 PM</span>
-                <span>6 PM</span>
-                <span>11 PM</span>
-              </div>
-            </div>
+            <p id="tzText" aria-live="polite"></p>
+            <div class="bar" id="bar" aria-hidden="true"></div>
+            <div class="ticks" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span></div>
+            <p class="legend"><span></span>My working hours <span class="l-now"></span>Current hour</p>
           </div>
-
-          <div class="glass tilt-card setup-card" data-tilt="3.5">
-            <div class="glare" aria-hidden="true"></div>
-            <div class="demo-label">SETUP &amp; QUICK INFO</div>
-            <dl class="setup-list">
-              <div class="setup-row">
-                <dt>Location</dt>
-                <dd>Philippines (PHT, UTC+8)</dd>
-              </div>
-              <div class="setup-row">
-                <dt>Schedule</dt>
-                <dd>Part-time, evening hours up to 12:00 AM PHT</dd>
-              </div>
-              <div class="setup-row">
-                <dt>English</dt>
-                <dd>C2 (Clear written &amp; async updates)</dd>
-              </div>
-              <div class="setup-row">
-                <dt>Workstation</dt>
-                <dd>Pop!_OS Linux desktop (AMD Ryzen 7, RTX 3050 8 GiB VRAM, 16 GB RAM) + Android backup phone</dd>
-              </div>
+          <div class="panel">
+            <dl class="facts">
+              <div><dt>Location</dt><dd>Philippines (PHT, UTC+8)</dd></div>
+              <div><dt>Schedule</dt><dd>Part-time, 6:00 PM to 12:00 AM PHT (US East mornings · UK/EU afternoons)</dd></div>
+              <div><dt>English</dt><dd>C2, with clear written updates</dd></div>
+              <div><dt>Setup</dt><dd>Dedicated Linux desktop with mobile hotspot backup</dd></div>
             </dl>
           </div>
         </div>
-
-        <div class="glass cta-strip">
-          <div class="cta-copy">
-            <h3>Ready to start with a small scoped trial task?</h3>
-            <p>Send a message directly on OnlineJobs.ph with your workflow or task list.</p>
-          </div>
-          <button type="button" class="btn-bracket" id="copySummaryBtn">Copy 5-Line Summary</button>
-        </div>
       </div>
+    </section>
 
-      <footer>
-        <div>MIGGY · John Miguel P. Sarmiento · Philippines (PHT, UTC+8)</div>
-        <div>Self-contained static portfolio · Zero trackers · Synthetic sample data only</div>
-      </footer>
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <h2>Want to see how I work?</h2>
+        <p>Send me a small trial task, like cleaning up a tracker or mapping one follow-up process.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.onlinejobs.ph/jobseekers/info/5575671" target="_blank" rel="noopener" data-contact="ojph">Message me on OnlineJobs.ph</a>
+          <a class="btn" href="mailto:sarmientojohnmiguel@gmail.com" data-contact="email">Email me</a>
+        </div>
+        <button type="button" class="linkbtn" id="copyBtn">Copy my 5-line summary</button>
+      </div>
     </section>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Copied 5-line summary!</div>
+  <footer>
+    <div class="wrap">
+      <span>John Miguel P. Sarmiento (Miggy) · Philippines</span>
+      <span>Examples on this page use sample data.</span>
+    </div>
+  </footer>
+
+  <dialog class="zoom" id="zoom" aria-labelledby="zoomTitle">
+    <div class="zoom-bar"><span id="zoomTitle"></span><button type="button" class="btn btn-sm" id="zoomClose">Close</button></div>
+    <div class="zoom-body"><img id="zoomImg" alt="" /></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    (function () {
-      'use strict';
+  (function () {
+    'use strict';
 
-      /* ======================================================================
-         1. Top Luminous Bronze Scroll-Progress Bar
-         ====================================================================== */
-      var progressFill = document.getElementById('scrollProgressFill');
-      function updateProgress() {
-        if (!progressFill) return;
-        var docH = document.documentElement.scrollHeight - window.innerHeight;
-        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        progressFill.style.width = pct.toFixed(2) + '%';
-      }
-      window.addEventListener('scroll', updateProgress, { passive: true });
-      window.addEventListener('resize', updateProgress);
-      updateProgress();
+    /* Contact details. Also update the matching links above. */
+    var CONTACT = {
+      ojph: 'https://www.onlinejobs.ph/jobseekers/info/5575671',
+      email: 'sarmientojohnmiguel@gmail.com',
+      portfolio: 'https://miggy-automation.github.io/miggy-portfolio/'
+    };
 
-      /* ======================================================================
-         2. Always-On 60fps 3D Wireframe Icosahedron, Orbital Rings & Constellation
-         ====================================================================== */
-      (function init3dCanvas() {
-        var canvas = document.getElementById('bg3d');
-        if (!canvas) return;
-        var ctx = canvas.getContext('2d');
-        if (!ctx) return;
+    var $ = function (s) { return document.querySelector(s); };
+    var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
-        var width = 0, height = 0, dpr = 1;
-        var mouseX = 0, mouseY = 0, smoothX = 0, smoothY = 0;
-        var scrollTilt = 0;
+    var toast = $('#toast'), toastTimer;
+    function notify(msg) {
+      toast.textContent = msg;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.textContent = ''; }, 3000);
+    }
 
-        var phi = (1 + Math.sqrt(5)) / 2;
-        var rawVerts = [
-          [-1,  phi, 0], [ 1,  phi, 0], [-1, -phi, 0], [ 1, -phi, 0],
-          [ 0, -1,  phi], [ 0,  1,  phi], [ 0, -1, -phi], [ 0,  1, -phi],
-          [ phi, 0, -1], [ phi, 0,  1], [-phi, 0, -1], [-phi, 0,  1]
-        ];
-        var verts = rawVerts.map(function (v) {
-          var len = Math.hypot(v[0], v[1], v[2]);
-          return [v[0] / len, v[1] / len, v[2] / len];
+    function group(attr, onSelect) {
+      var btns = $$('[data-' + attr + ']');
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          btns.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+          onSelect(b.getAttribute('data-' + attr), b);
         });
-
-        var edges = [];
-        for (var i = 0; i < verts.length; i++) {
-          for (var j = i + 1; j < verts.length; j++) {
-            var dist = Math.hypot(
-              verts[i][0] - verts[j][0],
-              verts[i][1] - verts[j][1],
-              verts[i][2] - verts[j][2]
-            );
-            if (dist < 1.15) edges.push([i, j]);
-          }
-        }
-
-        var ring1 = [], ring2 = [];
-        var ringSegs = 54;
-        for (var r = 0; r < ringSegs; r++) {
-          var a = (r / ringSegs) * Math.PI * 2;
-          ring1.push([Math.cos(a) * 1.52, Math.sin(a) * 0.44, Math.sin(a) * 1.52]);
-          ring2.push([Math.cos(a) * 1.82, Math.sin(a) * 1.82, Math.sin(a) * 0.34]);
-        }
-
-        var nodes = [];
-        for (var n = 0; n < 40; n++) {
-          nodes.push({
-            x: (Math.random() - 0.5) * 2.8,
-            y: (Math.random() - 0.5) * 2.2,
-            z: (Math.random() - 0.5) * 1.8,
-            vx: (Math.random() - 0.5) * 0.0009,
-            vy: (Math.random() - 0.5) * 0.0009,
-            vz: (Math.random() - 0.5) * 0.0009
-          });
-        }
-
-        function resize() {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          width = window.innerWidth;
-          height = window.innerHeight;
-          canvas.width = Math.round(width * dpr);
-          canvas.height = Math.round(height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
-        window.addEventListener('resize', resize);
-        window.addEventListener('pointermove', function (e) {
-          mouseX = (e.clientX / Math.max(1, width) - 0.5) * 2;
-          mouseY = (e.clientY / Math.max(1, height) - 0.5) * 2;
-          document.documentElement.style.setProperty('--mx', e.clientX + 'px');
-          document.documentElement.style.setProperty('--my', e.clientY + 'px');
-        }, { passive: true });
-
-        window.addEventListener('scroll', function () {
-          scrollTilt = (window.scrollY || 0) * 0.00042;
-        }, { passive: true });
-
-        function rotate3D(p, ax, ay) {
-          var x = p[0], y = p[1], z = p[2];
-          var cy = Math.cos(ay), sy = Math.sin(ay);
-          var x1 = x * cy - z * sy;
-          var z1 = x * sy + z * cy;
-          var cx = Math.cos(ax), sx = Math.sin(ax);
-          var y2 = y * cx - z1 * sx;
-          var z2 = y * sx + z1 * cx;
-          return [x1, y2, z2];
-        }
-
-        function project(p, scale, cx, cy) {
-          var fov = 3.9;
-          var factor = fov / (fov + p[2]);
-          return {
-            x: cx + p[0] * scale * factor,
-            y: cy + p[1] * scale * factor,
-            z: p[2],
-            f: factor
-          };
-        }
-
-        var t = 0;
-        function render() {
-          requestAnimationFrame(render);
-
-          t += 0.0026;
-          smoothX += (mouseX - smoothX) * 0.045;
-          smoothY += (mouseY - smoothY) * 0.045;
-
-          ctx.clearRect(0, 0, width, height);
-
-          var cx = width * 0.76 + smoothX * 26;
-          var cy = height * 0.44 + smoothY * 22;
-          var scale = Math.min(width, height) * 0.255;
-
-          var ax = t * 0.48 + smoothY * 0.32 + scrollTilt;
-          var ay = t * 0.78 + smoothX * 0.42;
-
-          /* Depth-sorted 3D constellation */
-          var projNodes = [];
-          for (var i = 0; i < nodes.length; i++) {
-            var nd = nodes[i];
-            nd.x += nd.vx; nd.y += nd.vy; nd.z += nd.vz;
-            if (nd.x > 1.5 || nd.x < -1.5) nd.vx *= -1;
-            if (nd.y > 1.15 || nd.y < -1.15) nd.vy *= -1;
-            if (nd.z > 0.9 || nd.z < -0.9) nd.vz *= -1;
-
-            var rn = rotate3D([nd.x, nd.y, nd.z], smoothY * 0.16 + scrollTilt * 0.35, smoothX * 0.16 + t * 0.14);
-            var pn = project(rn, Math.min(width, height) * 0.48, width * 0.5, height * 0.5);
-            projNodes.push(pn);
-          }
-
-          projNodes.sort(function (a, b) { return b.z - a.z; });
-
-          ctx.lineWidth = 0.7;
-          for (var a = 0; a < projNodes.length; a++) {
-            for (var b = a + 1; b < projNodes.length; b++) {
-              var dx = projNodes[a].x - projNodes[b].x;
-              var dy = projNodes[a].y - projNodes[b].y;
-              var d = Math.hypot(dx, dy);
-              if (d < 150) {
-                var alpha = (1 - d / 150) * 0.11;
-                ctx.strokeStyle = 'rgba(200, 155, 110, ' + alpha.toFixed(3) + ')';
-                ctx.beginPath();
-                ctx.moveTo(projNodes[a].x, projNodes[a].y);
-                ctx.lineTo(projNodes[b].x, projNodes[b].y);
-                ctx.stroke();
-              }
-            }
-          }
-
-          for (var p = 0; p < projNodes.length; p++) {
-            var pt = projNodes[p];
-            var nAlpha = Math.max(0.08, Math.min(0.44, (pt.f - 0.5) * 0.54));
-            ctx.fillStyle = 'rgba(230, 196, 158, ' + nAlpha.toFixed(3) + ')';
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, Math.max(1.1, pt.f * 1.6), 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          /* Dual tilted golden-bronze orbital rings */
-          function drawRing(ringPts, rotX, rotY, color) {
-            ctx.beginPath();
-            for (var k = 0; k <= ringPts.length; k++) {
-              var rp = rotate3D(ringPts[k % ringPts.length], rotX, rotY);
-              var pr = project(rp, scale, cx, cy);
-              if (k === 0) ctx.moveTo(pr.x, pr.y);
-              else ctx.lineTo(pr.x, pr.y);
-            }
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 0.9;
-            ctx.stroke();
-          }
-
-          drawRing(ring1, ax * 0.65 + 0.42, ay * 0.55, 'rgba(200, 155, 110, 0.16)');
-          drawRing(ring2, -ax * 0.45 - 0.32, ay * 0.42, 'rgba(230, 196, 158, 0.10)');
-
-          /* Sculpted rotating 3D wireframe icosahedron */
-          var pVerts = verts.map(function (v) {
-            return project(rotate3D(v, ax, ay), scale, cx, cy);
-          });
-
-          for (var e = 0; e < edges.length; e++) {
-            var v1 = pVerts[edges[e][0]];
-            var v2 = pVerts[edges[e][1]];
-            var avgZ = (v1.z + v2.z) * 0.5;
-            var eAlpha = Math.max(0.06, Math.min(0.32, 0.22 - avgZ * 0.12));
-            ctx.strokeStyle = 'rgba(230, 196, 158, ' + eAlpha.toFixed(3) + ')';
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.moveTo(v1.x, v1.y);
-            ctx.lineTo(v2.x, v2.y);
-            ctx.stroke();
-          }
-
-          for (var vi = 0; vi < pVerts.length; vi++) {
-            var pv = pVerts[vi];
-            var vAlpha = Math.max(0.16, Math.min(0.68, 0.45 - pv.z * 0.2));
-            ctx.fillStyle = 'rgba(230, 196, 158, ' + vAlpha.toFixed(3) + ')';
-            ctx.beginPath();
-            ctx.arc(pv.x, pv.y, Math.max(1.6, pv.f * 2.15), 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        resize();
-        window.addEventListener('load', function () {
-          resize();
-          render();
-        });
-      })();
-
-      /* ======================================================================
-         3. Always-On Smooth Damped 3D Perspective Tilt (±4deg) + Bronze Glare
-         ====================================================================== */
-      (function initDampedTiltCards() {
-        var cards = document.querySelectorAll('.tilt-card');
-        var states = [];
-
-        for (var i = 0; i < cards.length; i++) {
-          (function (card) {
-            var state = {
-              el: card,
-              maxTilt: Math.min(4, parseFloat(card.getAttribute('data-tilt')) || 3.5),
-              tx: 0, ty: 0,
-              cx: 0, cy: 0,
-              active: false
-            };
-            states.push(state);
-
-            card.addEventListener('pointermove', function (e) {
-              if (e.pointerType === 'touch') return;
-              var rect = card.getBoundingClientRect();
-              var x = e.clientX - rect.left;
-              var y = e.clientY - rect.top;
-              var px = (x / rect.width) - 0.5;
-              var py = (y / rect.height) - 0.5;
-
-              state.ty = px * state.maxTilt * 2;
-              state.tx = -py * state.maxTilt * 2;
-              state.active = true;
-
-              card.style.setProperty('--gx', x.toFixed(1) + 'px');
-              card.style.setProperty('--gy', y.toFixed(1) + 'px');
-            });
-
-            card.addEventListener('pointerleave', function () {
-              state.tx = 0;
-              state.ty = 0;
-              state.active = false;
-            });
-          })(cards[i]);
-        }
-
-        function tickTilt() {
-          requestAnimationFrame(tickTilt);
-          for (var j = 0; j < states.length; j++) {
-            var s = states[j];
-            s.cx += (s.tx - s.cx) * 0.11;
-            s.cy += (s.ty - s.cy) * 0.11;
-            if (Math.abs(s.cx) > 0.01 || Math.abs(s.cy) > 0.01 || s.active) {
-              s.el.style.transform =
-                'perspective(1100px) rotateX(' + s.cx.toFixed(3) + 'deg) rotateY(' + s.cy.toFixed(3) + 'deg)';
-            } else if (s.el.style.transform) {
-              s.el.style.transform = '';
-            }
-          }
-        }
-        window.addEventListener('load', tickTilt);
-      })();
-
-      /* ======================================================================
-         4. Print Button & Mobile Drawer
-         ====================================================================== */
-      var printBtn = document.getElementById('printBtn');
-      if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
-
-      var mobileToggle = document.getElementById('mobileToggle');
-      var mobileDrawer = document.getElementById('mobileDrawer');
-      if (mobileToggle && mobileDrawer) {
-        mobileToggle.addEventListener('click', function () {
-          var isOpen = mobileDrawer.classList.toggle('open');
-          mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-        var drawerLinks = mobileDrawer.querySelectorAll('a');
-        for (var dl = 0; dl < drawerLinks.length; dl++) {
-          drawerLinks[dl].addEventListener('click', function () {
-            mobileDrawer.classList.remove('open');
-            mobileToggle.setAttribute('aria-expanded', 'false');
-          });
-        }
-      }
-
-      /* ======================================================================
-         5. Portrait Fallback Chain + Edge-Seeded BFS Background Removal
-         ====================================================================== */
-      (function initPortraitCutout() {
-        var img = document.getElementById('portraitSourceImg');
-        var canvas = document.getElementById('portraitCanvas');
-        var fallback = document.getElementById('portraitFallback');
-        var mono = document.getElementById('portraitMonogram');
-        if (!img || !canvas || !fallback) return;
-
-        var triedAlt = false;
-        img.addEventListener('error', function () {
-          if (!triedAlt) {
-            triedAlt = true;
-            img.src = './portrait.jpg';
-          } else {
-            img.style.display = 'none';
-            if (mono) mono.style.display = 'flex';
-          }
-        });
-
-        function process() {
-          try {
-            var w = img.naturalWidth;
-            var h = img.naturalHeight;
-            if (!w || !h) return;
-
-            var scale = Math.min(1, 680 / Math.max(w, h));
-            var cw = Math.max(1, Math.round(w * scale));
-            var ch = Math.max(1, Math.round(h * scale));
-
-            canvas.width = cw;
-            canvas.height = ch;
-            var ctx = canvas.getContext('2d', { willReadFrequently: true });
-            ctx.drawImage(img, 0, 0, cw, ch);
-
-            var imgData = ctx.getImageData(0, 0, cw, ch);
-            var data = imgData.data;
-            var total = cw * ch;
-            var visited = new Uint8Array(total);
-            var isBg = new Uint8Array(total);
-            var queue = new Int32Array(total);
-            var head = 0, tail = 0;
-
-            function isNearWhite(idx) {
-              var p = idx * 4;
-              var r = data[p], g = data[p + 1], b = data[p + 2];
-              var maxC = Math.max(r, g, b);
-              var minC = Math.min(r, g, b);
-              return r > 228 && g > 228 && b > 228 && (maxC - minC) < 26;
-            }
-
-            function enqueue(idx) {
-              if (!visited[idx] && isNearWhite(idx)) {
-                visited[idx] = 1;
-                isBg[idx] = 1;
-                queue[tail++] = idx;
-              }
-            }
-
-            for (var x = 0; x < cw; x++) enqueue(x);
-            for (var y = 0; y < ch; y++) {
-              enqueue(y * cw);
-              enqueue(y * cw + (cw - 1));
-            }
-
-            while (head < tail) {
-              var curr = queue[head++];
-              var cx = curr % cw;
-              var cy = (curr - cx) / cw;
-              if (cx > 0) enqueue(curr - 1);
-              if (cx < cw - 1) enqueue(curr + 1);
-              if (cy > 0) enqueue(curr - cw);
-              if (cy < ch - 1) enqueue(curr + cw);
-            }
-
-            for (var i = 0; i < total; i++) {
-              var p = i * 4;
-              if (isBg[i]) {
-                data[p + 3] = 0;
-              } else {
-                var px = i % cw;
-                var py = (i - px) / cw;
-                var bgCount = 0;
-                for (var dy = -2; dy <= 2; dy++) {
-                  var ny = py + dy;
-                  if (ny < 0 || ny >= ch) continue;
-                  for (var dx = -2; dx <= 2; dx++) {
-                    var nx = px + dx;
-                    if (nx < 0 || nx >= cw) continue;
-                    if (isBg[ny * cw + nx]) bgCount++;
-                  }
-                }
-                if (bgCount > 0) {
-                  var alphaFade = Math.max(0.18, 1 - (bgCount / 18));
-                  data[p + 3] = Math.round(data[p + 3] * alphaFade);
-                }
-              }
-            }
-
-            ctx.putImageData(imgData, 0, 0);
-            canvas.style.display = 'block';
-            fallback.style.display = 'none';
-          } catch (e) {
-            canvas.style.display = 'none';
-            fallback.style.display = 'block';
-          }
-        }
-
-        if (img.complete && img.naturalWidth > 0) process();
-        else img.addEventListener('load', process);
-      })();
-
-      /* ======================================================================
-         6. Band 03 — 3-Scenario Pipeline Simulator + Collapsible JSON Drawer
-         ====================================================================== */
-      var SCENARIOS = {
-        clean: {
-          text: 'Clean match — draft prepared with verified facts and queued for manual approval.',
-          steps: [
-            { id: 'fn1', cls: 'node-active' },
-            { id: 'fn2', cls: 'node-active' },
-            { id: 'fn3', cls: 'node-active' },
-            { id: 'fn4', cls: 'node-active' }
-          ],
-          json: {
-            record_id: 'SYN-201',
-            check: 'PASS — unique ID, stated rate, verified availability',
-            status: 'Drafted (Awaiting Manual Review)'
-          }
-        },
-        tbd: {
-          text: 'Rate missing — score capped at 74 and flagged for manual check before applying.',
-          steps: [
-            { id: 'fn1', cls: 'node-active' },
-            { id: 'fn2', cls: 'node-active' },
-            { id: 'fn3', cls: 'node-warn' },
-            { id: 'fn4', cls: 'node-active' }
-          ],
-          json: {
-            record_id: 'SYN-202',
-            check: 'TBD_RATE_CAP — raw score 79 capped to 74',
-            status: 'Flagged for Manual Rate Verification'
-          }
-        },
-        dup: {
-          text: 'Duplicate ID detected — stopped immediately with zero AI credits spent and existing row untouched.',
-          steps: [
-            { id: 'fn1', cls: 'node-active' },
-            { id: 'fn2', cls: 'node-halt' }
-          ],
-          json: {
-            record_id: 'SYN-101',
-            check: 'DEDUP_GATE — already tracked in Records tab',
-            status: 'Skipped Duplicate'
-          }
-        }
-      };
-
-      var simBtns = document.querySelectorAll('[data-sim]');
-      var simOutcomeText = document.getElementById('simOutcomeText');
-      var simJsonPre = document.getElementById('simJsonPre');
-      var jsonToggleBtn = document.getElementById('jsonToggleBtn');
-      var jsonDrawer = document.getElementById('jsonDrawer');
-      var simTimers = [];
-
-      function runSim(key) {
-        var sc = SCENARIOS[key];
-        if (!sc) return;
-
-        for (var t = 0; t < simTimers.length; t++) clearTimeout(simTimers[t]);
-        simTimers = [];
-
-        for (var b = 0; b < simBtns.length; b++) {
-          simBtns[b].classList.toggle('active', simBtns[b].getAttribute('data-sim') === key);
-        }
-
-        for (var n = 1; n <= 4; n++) {
-          var el = document.getElementById('fn' + n);
-          if (el) {
-            el.classList.remove('node-active', 'node-warn', 'node-halt');
-            el.classList.add('node-dim');
-          }
-        }
-
-        if (simOutcomeText) simOutcomeText.textContent = sc.text;
-        if (simJsonPre) simJsonPre.textContent = JSON.stringify(sc.json, null, 2);
-
-        sc.steps.forEach(function (step, idx) {
-          var timer = setTimeout(function () {
-            var node = document.getElementById(step.id);
-            if (node) {
-              node.classList.remove('node-dim');
-              node.classList.add(step.cls);
-            }
-          }, idx * 140);
-          simTimers.push(timer);
-        });
-      }
-
-      for (var sb = 0; sb < simBtns.length; sb++) {
-        simBtns[sb].addEventListener('click', function () {
-          runSim(this.getAttribute('data-sim'));
-        });
-      }
-      runSim('clean');
-
-      if (jsonToggleBtn && jsonDrawer) {
-        jsonToggleBtn.addEventListener('click', function () {
-          var isOpen = jsonDrawer.classList.toggle('open');
-          jsonToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-          jsonToggleBtn.textContent = isOpen ? 'Hide JSON' : 'Peek at JSON';
-        });
-      }
-
-      /* ======================================================================
-         7. Band 04 — Before / After Toggle
-         ====================================================================== */
-      var baBtns = document.querySelectorAll('[data-ba]');
-      var baBefore = document.getElementById('baBefore');
-      var baAfter = document.getElementById('baAfter');
-
-      for (var ba = 0; ba < baBtns.length; ba++) {
-        baBtns[ba].addEventListener('click', function () {
-          var mode = this.getAttribute('data-ba');
-          for (var i = 0; i < baBtns.length; i++) {
-            baBtns[i].classList.toggle('active', baBtns[i].getAttribute('data-ba') === mode);
-          }
-          if (baBefore && baAfter) {
-            baBefore.classList.toggle('focused', mode === 'before');
-            baBefore.classList.toggle('dimmed', mode !== 'before');
-            baAfter.classList.toggle('focused', mode === 'after');
-            baAfter.classList.toggle('dimmed', mode !== 'after');
-          }
-        });
-      }
-
-      /* ======================================================================
-         8. Band 05 — 1-Click KPI Tracker Filter
-         ====================================================================== */
-      var filterBtns = document.querySelectorAll('[data-filter]');
-      var trackerRows = document.querySelectorAll('#trackerRows tr');
-      var kpiCards = document.querySelectorAll('.kpi-card');
-
-      for (var fb = 0; fb < filterBtns.length; fb++) {
-        filterBtns[fb].addEventListener('click', function () {
-          var f = this.getAttribute('data-filter');
-          for (var i = 0; i < filterBtns.length; i++) {
-            filterBtns[i].classList.toggle('active', filterBtns[i].getAttribute('data-filter') === f);
-          }
-          for (var r = 0; r < trackerRows.length; r++) {
-            var stage = trackerRows[r].getAttribute('data-stage');
-            trackerRows[r].style.display = (f === 'all' || stage === f) ? '' : 'none';
-          }
-          for (var k = 0; k < kpiCards.length; k++) {
-            kpiCards[k].classList.toggle('active', kpiCards[k].getAttribute('data-kpi') === f);
-          }
-        });
-      }
-
-      /* ======================================================================
-         9. Live PHT Clock & 1-Click DST-Accurate Timezone Overlap Checker
-         ====================================================================== */
-      var heroClockEl = document.getElementById('heroClock');
-      var phtClockEl = document.getElementById('phtClock');
-      var windowBadgeEl = document.getElementById('windowBadge');
-      var tzSentenceEl = document.getElementById('tzSentence');
-      var overlapBarEl = document.getElementById('overlapBar');
-      var tzBtns = document.querySelectorAll('[data-tz]');
-      var selectedTz = 'America/New_York';
-      var selectedTzName = 'US East';
-
-      function getHourInTz(date, tz) {
-        var parts = new Intl.DateTimeFormat('en-US', {
-          timeZone: tz,
-          hour: 'numeric',
-          hour12: false
-        }).formatToParts(date);
-        for (var i = 0; i < parts.length; i++) {
-          if (parts[i].type === 'hour') {
-            var h = parseInt(parts[i].value, 10);
-            return h === 24 ? 0 : h;
-          }
-        }
-        return 0;
-      }
-
-      function fmt12(h) {
-        var n = ((h % 24) + 24) % 24;
-        var suf = n >= 12 ? 'PM' : 'AM';
-        var h12 = n % 12;
-        if (h12 === 0) h12 = 12;
-        return h12 + ':00 ' + suf;
-      }
-
-      function updateTimeAndOverlap() {
-        var now = new Date();
-        var manilaStr = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Asia/Manila',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true
-        }).format(now);
-
-        if (heroClockEl) heroClockEl.textContent = 'PHT ' + manilaStr;
-        if (phtClockEl) phtClockEl.textContent = manilaStr + ' PHT';
-
-        var phtHour = getHourInTz(now, 'Asia/Manila');
-        var inWindow = phtHour >= 18 && phtHour < 24;
-        if (windowBadgeEl) {
-          windowBadgeEl.classList.toggle('online', inWindow);
-          windowBadgeEl.textContent = inWindow ? 'In Evening Window' : 'Outside Evening Window';
-        }
-
-        var clientNowHour = getHourInTz(now, selectedTz);
-        var diff = clientNowHour - phtHour;
-        if (diff > 12) diff -= 24;
-        if (diff < -12) diff += 24;
-
-        var overlapHours = {};
-        for (var ph = 18; ph < 24; ph++) {
-          overlapHours[((ph + diff) % 24 + 24) % 24] = true;
-        }
-
-        var startC = ((18 + diff) % 24 + 24) % 24;
-        var endC = ((24 + diff) % 24 + 24) % 24;
-
-        if (tzSentenceEl) {
-          tzSentenceEl.innerHTML =
-            'Miggy\'s <strong>6:00 PM – 12:00 AM PHT</strong> evening window is ' +
-            '<strong>' + fmt12(startC) + ' – ' + fmt12(endC) + '</strong> in <strong>' + selectedTzName + '</strong>.';
-        }
-
-        if (overlapBarEl) {
-          overlapBarEl.innerHTML = '';
-          for (var hr = 0; hr < 24; hr++) {
-            var slot = document.createElement('div');
-            slot.className = 'hour-slot';
-            if (overlapHours[hr]) slot.classList.add('is-overlap');
-            if (hr === clientNowHour) slot.classList.add('is-now');
-            slot.title = fmt12(hr) + ' (' + selectedTzName + ')' + (overlapHours[hr] ? ' — Available' : '');
-            overlapBarEl.appendChild(slot);
-          }
-        }
-      }
-
-      for (var tz = 0; tz < tzBtns.length; tz++) {
-        tzBtns[tz].addEventListener('click', function () {
-          selectedTz = this.getAttribute('data-tz');
-          selectedTzName = this.getAttribute('data-tz-name');
-          for (var i = 0; i < tzBtns.length; i++) {
-            tzBtns[i].classList.toggle('active', tzBtns[i] === this);
-          }
-          updateTimeAndOverlap();
-        });
-      }
-
-      updateTimeAndOverlap();
-      setInterval(updateTimeAndOverlap, 1000);
-
-      /* ======================================================================
-         10. Copy 5-Line Client Summary (iFrame-Safe)
-         ====================================================================== */
-      var SUMMARY_TEXT = [
-        'John Miguel P. Sarmiento (Miggy) — Technical Operations & Workflow Automation',
-        'Location: Philippines (PHT, UTC+8) | English: C2',
-        'Schedule: Part-time, evening hours up to 12:00 AM PHT',
-        'Stack: n8n (Docker), Python 3.12, REST APIs, PostgreSQL/SQLite, AWS (EC2/S3/IAM/VPC/Lambda/RDS), Google Sheets/Excel',
-        'Workstation: Pop!_OS Linux (AMD Ryzen 7, RTX 3050 8 GiB, 16 GB RAM) + Android backup phone'
-      ].join('\n');
-
-      var copySummaryBtn = document.getElementById('copySummaryBtn');
-      var toastEl = document.getElementById('toast');
-      var toastTimer = null;
-
-      if (copySummaryBtn) {
-        copySummaryBtn.addEventListener('click', function () {
-          var ta = document.createElement('textarea');
-          ta.value = SUMMARY_TEXT;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          try {
-            document.execCommand('copy');
-            if (toastEl) {
-              toastEl.textContent = 'Copied 5-line summary!';
-              toastEl.classList.add('show');
-              if (toastTimer) clearTimeout(toastTimer);
-              toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
-            }
-          } catch (e) {}
-          document.body.removeChild(ta);
-        });
-      }
-
-      /* ======================================================================
-         11. Scroll Reveal & Active Right-Rail Section Tracking
-         ====================================================================== */
-      var reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        var revealObs = new IntersectionObserver(function (entries) {
-          for (var i = 0; i < entries.length; i++) {
-            if (entries[i].isIntersecting) {
-              entries[i].target.classList.add('visible');
-              revealObs.unobserve(entries[i].target);
-            }
-          }
-        }, { threshold: 0.08 });
-        for (var r = 0; r < reveals.length; r++) revealObs.observe(reveals[r]);
-
-        var bands = document.querySelectorAll('section[data-band]');
-        var railLinks = document.querySelectorAll('.rail-link');
-        var railObs = new IntersectionObserver(function (entries) {
-          for (var j = 0; j < entries.length; j++) {
-            if (entries[j].isIntersecting) {
-              var activeId = entries[j].target.getAttribute('data-band');
-              for (var k = 0; k < railLinks.length; k++) {
-                railLinks[k].classList.toggle('active', railLinks[k].getAttribute('data-rail') === activeId);
-              }
-            }
-          }
-        }, { rootMargin: '-35% 0px -45% 0px', threshold: 0 });
-        for (var b = 0; b < bands.length; b++) railObs.observe(bands[b]);
+      });
+    }
+
+    /* Contact links */
+    $$('[data-contact]').forEach(function (a) {
+      var kind = a.getAttribute('data-contact');
+      var val = CONTACT[kind];
+      var ok = kind === 'ojph' ? /^https:\/\//.test(val) : /^[^\s@\[\]]+@[^\s@]+\.[^\s@]+$/.test(val);
+      if (ok) {
+        a.href = kind === 'ojph' ? val : 'mailto:' + val;
+        if (kind === 'ojph') { a.target = '_blank'; a.rel = 'noopener'; }
       } else {
-        for (var r2 = 0; r2 < reveals.length; r2++) reveals[r2].classList.add('visible');
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          notify(kind === 'ojph' ? 'Preview only: add your OnlineJobs.ph profile link.' : 'Preview only: add your contact email.');
+        });
       }
-    })();
+    });
+
+    /* Enlarge sample images */
+    var zoom = $('#zoom'), zoomImg = $('#zoomImg');
+    if (zoom.showModal) {
+      $$('[data-zoom]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+          e.preventDefault();
+          zoomImg.src = a.getAttribute('href');
+          zoomImg.alt = a.querySelector('img').alt;
+          zoomImg.className = a.hasAttribute('data-wide') ? 'wide' : '';
+          $('#zoomTitle').textContent = a.getAttribute('data-zoom');
+          zoom.showModal();
+        });
+      });
+      $('#zoomClose').addEventListener('click', function () { zoom.close(); });
+      zoom.addEventListener('click', function (e) { if (e.target === zoom) zoom.close(); });
+    }
+
+    /* Workflow simulator */
+    var SIM = {
+      clean: { steps: ['ok', 'ok', 'ok', 'ok'], state: 'ok', text: 'New record with all details present. Draft prepared and waiting for your review.' },
+      missing: { steps: ['ok', 'ok', 'warn', 'ok'], state: 'warn', text: 'Budget is missing, so the score is capped at 74/100 (below priority) and flagged for you to check.' },
+      dup: { steps: ['ok', 'stop', 'off', 'off'], state: 'stop', text: "This record is already tracked. The workflow stopped before spending any AI credits and left the existing row alone." }
+    };
+    group('sim', function (key) {
+      var s = SIM[key], out = $('#outcome');
+      $$('#steps li').forEach(function (li, i) { li.setAttribute('data-state', s.steps[i]); });
+      out.textContent = s.text;
+      out.setAttribute('data-state', s.state);
+    });
+
+    /* Before / after */
+    group('ba', function (mode) {
+      $$('.compare').forEach(function (ul) { ul.hidden = ul.getAttribute('data-mode') !== mode; });
+    });
+
+    /* Tracker filter */
+    group('filter', function (f) {
+      $$('#rows tr').forEach(function (tr) { tr.hidden = f !== 'all' && tr.getAttribute('data-stage') !== f; });
+    });
+
+    /* Time zone checker: 6 PM to midnight PHT */
+    var tz = 'America/New_York', tzName = 'US East';
+    var bar = $('#bar');
+    for (var i = 0; i < 24; i++) bar.appendChild(document.createElement('i'));
+
+    function hourIn(date, zone) {
+      return parseInt(new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', hourCycle: 'h23' }).format(date), 10) % 24;
+    }
+    function fmt(h) { return (h % 12 || 12) + ':00 ' + (h < 12 ? 'AM' : 'PM'); }
+    function bold(t) { var el = document.createElement('strong'); el.textContent = t; return el; }
+
+    function renderTz() {
+      var now = new Date();
+      var pht = hourIn(now, 'Asia/Manila'), local = hourIn(now, tz);
+      var start = (18 + local - pht + 48) % 24, end = (start + 6) % 24;
+      $('#clock').textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', hour: 'numeric', minute: '2-digit' }).format(now) + ' PHT';
+      $('#nowBadge').textContent = pht >= 18 ? 'Within my hours now' : 'Outside my hours now';
+      var text = $('#tzText');
+      var key = tz + start;
+      if (text.getAttribute('data-key') !== key) {
+        text.setAttribute('data-key', key);
+        text.textContent = '';
+        text.append(bold(tzName + ': '), 'my ', bold('6:00 PM – 12:00 AM PHT'), ' hours are ', bold(fmt(start) + ' – ' + fmt(end)), ' your time.');
+      }
+      Array.prototype.forEach.call(bar.children, function (c, h) {
+        c.className = ((h - start + 24) % 24 < 6 ? 'on ' : '') + (h === local ? 'now' : '');
+      });
+    }
+    group('tz', function (zone, b) { tz = zone; tzName = b.textContent; renderTz(); });
+    renderTz();
+    setInterval(renderTz, 30000);
+
+    /* Copy summary */
+    var SUMMARY = [
+      'John Miguel P. Sarmiento (Miggy) | Operations Tracking & Follow-Up Automation',
+      'Location: Philippines (PHT, UTC+8) | English: C2',
+      'Schedule: Part-time, 6:00 PM to 12:00 AM PHT',
+      'Main tools: Google Sheets, Excel, n8n, Python, Telegram bots',
+      'Portfolio: ' + CONTACT.portfolio
+    ].join('\n');
+
+    function fallbackCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = SUMMARY; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      $('#copyBtn').focus();
+      notify(ok ? 'Summary copied.' : 'Copy failed. Please try again.');
+    }
+    $('#copyBtn').addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(SUMMARY).then(function () { notify('Summary copied.'); }, fallbackCopy);
+      } else { fallbackCopy(); }
+    });
+  })();
   </script>
 </body>
 </html>
